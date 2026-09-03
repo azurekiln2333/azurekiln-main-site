@@ -4,6 +4,8 @@ require_once 'config.php';
 include 'redirect.php';
 // 静态资源版本号工具（ak_asset）
 require_once 'app_helpers.php';
+// 站点可编辑内容（azurekiln-admin 后台，$AK_CONTENT）
+require_once 'content_data.php';
 // 博客 / 论坛 RSS 聚合（$AK_BLOG_FEED、$AK_FORUM_FEED）
 require_once 'feed_data.php';
 ?>
@@ -44,22 +46,7 @@ require_once 'feed_data.php';
             <div class="text-2xl font-black tracking-tighter text-[#005ab7] dark:text-[#0072e5] font-['Manrope']">
                 AzureKilnSite
             </div>
-            <div class="hidden md:flex items-center gap-8">
-                <!-- 页内 tab -->
-                <button id="tab-home"
-                    class="tab-btn text-[#005ab7] dark:text-[#0072e5] border-b-2 border-[#005ab7] pb-1 font-['Manrope'] tracking-tight font-bold transition-all duration-300"
-                    onclick="switchPage('home')">首页</button>
-                <button id="tab-nav"
-                    class="tab-btn text-slate-500 dark:text-slate-400 hover:text-[#005ab7] font-['Manrope'] tracking-tight font-bold transition-all duration-300"
-                    onclick="switchPage('nav')">导航</button>
-                <!-- 外链 -->
-                <a class="text-slate-500 dark:text-slate-400 hover:text-[#005ab7] font-['Manrope'] tracking-tight font-bold hover:opacity-80 transition-opacity duration-300"
-                    href="/blog">博客</a>
-                <a class="text-slate-500 dark:text-slate-400 hover:text-[#005ab7] font-['Manrope'] tracking-tight font-bold hover:opacity-80 transition-opacity duration-300"
-                    href="/forum">论坛</a>
-                <a class="text-slate-500 dark:text-slate-400 hover:text-[#005ab7] font-['Manrope'] tracking-tight font-bold hover:opacity-80 transition-opacity duration-300"
-                    href="/alist">资源共享云</a>
-            </div>
+            <div class="hidden md:flex items-center gap-8" id="header-nav"><!-- 由 render.js 按 $AK_CONTENT['header_nav'] 渲染 --></div>
             <div class="flex items-center gap-4">
                 <!-- 账户组件：登录态由 app/js/main/auth.js 经 OAuth2 /api/me 检测 -->
                 <div class="relative" id="auth-widget">
@@ -235,10 +222,9 @@ require_once 'feed_data.php';
                         <div class="w-12 h-1 bg-primary mx-auto rounded-full"></div>
                     </div>
                     <div class="max-w-3xl mx-auto space-y-5 text-secondary leading-loose text-[15px]">
-                        <p>欢迎来到 AzureKilnSite，这里是站长"天青窑"的个人数字门户。本站以"数字雅典娜（Digital Atheneum）"为建站理念——希望在这片互联网的一隅，建造一座属于个人、也向所有人开放的数字图书馆与思想工坊。它不是一块冷冰冰的路牌，而是我多年学习、折腾与创作的沉淀之所：每一篇文章、每一次讨论、每一份资源，都是这座"窑火"中烧制出的器物。</p>
-                        <p>整座站点由几个主要板块构成。博客（blog.azurekiln.cn）沉淀技术教程、安全排查手册、课程学习笔记与生活随笔，内容涵盖 Linux 运维、网络安全、程序开发以及各类日常折腾的记录；论坛（bbs.azurekiln.cn）是开放的交流社区，你可以在这里注册账号、发起话题、分享经验，与技术同好一起讨论成长；资源共享云提供便捷的在线存储与文件分享服务，帮助你在多设备之间同步与分发资源；此外还有我自主研发的软件作品——「栖居记」与「QFLIStudio+」，它们都从这里出发与你见面，未来也会在这里持续更新。</p>
-                        <p>在技术层面，本站采用多子域协作的架构，首页作为门户枢纽，通过 RSS 动态聚合博客与论坛的最新内容，让每一次到访都能看到站点正在发生的变化。我始终相信，个人网站的价值不在于流量的多少，而在于内容的真诚与持续的耕耘：文章力求原创与实践所得，资源经过筛选，服务力求长期稳定运行，遇到问题也欢迎随时反馈，我会尽快修复。</p>
-                        <p>如果你在浏览中发现了感兴趣的内容，欢迎收藏本站、订阅 RSS，或加入论坛与我交流。愿这座"数字之窑"常烧常新，也欢迎你常来坐坐。</p>
+                        <?php foreach ($AK_CONTENT['about_paragraphs'] as $akParagraph): ?>
+                        <p><?php echo htmlspecialchars($akParagraph, ENT_QUOTES, 'UTF-8'); ?></p>
+                        <?php endforeach; ?>
                     </div>
                     <div class="mt-10 flex flex-wrap justify-center gap-4">
                         <a href="/blog" class="px-6 py-3 rounded-full bg-primary/5 text-primary font-bold text-sm hover:bg-primary/10 transition-colors flex items-center gap-2">
@@ -357,6 +343,14 @@ require_once 'feed_data.php';
     </footer>
 
     <script>
+        /* ── 可编辑内容（azurekiln-admin 后台，render.js 读取渲染导航与卡片）── */
+        window.__CONTENT__ = <?php echo json_encode(array(
+            'header_nav'     => $AK_CONTENT['header_nav'],
+            'services'       => $AK_CONTENT['services'],
+            'socials'        => $AK_CONTENT['socials'],
+            'softwares'      => $AK_CONTENT['softwares'],
+            'tech_supports'  => $AK_CONTENT['tech_supports'],
+        ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
         /* ── OAuth2 单点登录配置（需与 azurekiln-oauth2 服务中登记的客户端一致）── */
         window.__AK_SSO__ = {
             base: 'https://sso.azurekiln.cn',       // OAuth2 服务地址，按实际部署域名调整

@@ -4,31 +4,43 @@
 // ============================================================
 
 /* ── 1. 数据层 ─────────────────────────────────────────────── */
+// 以下数组可被后台（azurekiln-admin）内容覆盖：window.__CONTENT__ 由 main.php 注入
 
-const SERVICES = [
+const AKC = window.__CONTENT__ || {};
+
+const SERVICES = AKC.services || [
     { icon: 'article',        title: '博客',      desc: '沉淀技术思考，记录开发点滴与生活见闻。',         href: '/blog' },
     { icon: 'forum',          title: '论坛',      desc: '技术交流，共话未来，连接每一位极客。',           href: '/forum' },
     { icon: 'cloud_download', title: '资源共享云', desc: '高效便捷的资源云存储，一键同步你的数字世界。',  href: '/cloud' },
 ];
 
-const SOCIALS = [
+const SOCIALS = AKC.socials || [
     { icon: 'video_library', label: 'B站',  href: '/my_bili' },
     { icon: 'share',         label: '微博',  href: '/my_wb' },
     { icon: 'auto_awesome',  label: '小红书', href: '/my_rb' },
     { icon: 'movie',         label: '抖音',  href: '/my_dy' },
 ];
 
-const SOFTWARES = [
+const SOFTWARES = AKC.softwares || [
     { icon: 'home_app_fill',  title: '栖居记',      theme: 'primary',         href: '/qjj' },
     { icon: 'studio_builder', title: 'QFLIStudio+', theme: 'inverse-surface',  href: '/qfli' },
 ];
 
-const TECH_SUPPORTS = [
+const TECH_SUPPORTS = AKC.tech_supports || [
     { icon: 'cloud',   title: '123云盘', subtitle: '123yunpan Computing', href: '/123pan_reg' },
     { icon: 'storage',   title: '新区云', subtitle: 'Xinqu Computing', href: '/xinquyun' },
     { icon: 'storage',   title: '阿里云', subtitle: 'Aliyun Computing', href: '/aliyun' },
     { icon: 'storage',     title: '腾讯云EdgeOne', subtitle: 'Tencent Cloud', href: '/edgeone' },
     { icon: 'storage',     title: 'Hi168', subtitle: 'Tencent Cloud', href: '/edgeone' },
+];
+
+// 顶部导航：type=home/nav 为页内标签（id 固定 tab-home / tab-nav 供 switchPage 使用）
+const HEADER_NAV = AKC.header_nav || [
+    { label: '首页', type: 'home', href: '' },
+    { label: '导航', type: 'nav', href: '' },
+    { label: '博客', type: 'link', href: '/blog' },
+    { label: '论坛', type: 'link', href: '/forum' },
+    { label: '资源共享云', type: 'link', href: '/alist' },
 ];
 
 /* ── 2. 渲染函数层 ──────────────────────────────────────────── */
@@ -177,9 +189,28 @@ function renderForumFeed() {
     });
 }
 
+/** 顶部导航（后台可编辑：页内标签 + 外链） */
+function renderHeaderNav() {
+    const container = document.getElementById('header-nav');
+    if (!container) return;
+    const linkCls = "text-slate-500 dark:text-slate-400 hover:text-[#005ab7] font-['Manrope'] tracking-tight font-bold transition-all duration-300";
+    const tabCls = "tab-btn " + linkCls;
+    container.innerHTML = HEADER_NAV.map(item => {
+        const label = escapeHtml(item.label || '');
+        if (item.type === 'home') {
+            return `<button id="tab-home" class="${tabCls}" onclick="switchPage('home')">${label}</button>`;
+        }
+        if (item.type === 'nav') {
+            return `<button id="tab-nav" class="${tabCls}" onclick="switchPage('nav')">${label}</button>`;
+        }
+        return `<a class="${linkCls} hover:opacity-80" href="${escapeHtml(item.href || '#')}">${label}</a>`;
+    }).join('');
+}
+
 /* ── 3. 启动 ────────────────────────────────────────────────── */
 
 function bootHomeRender() {
+    renderHeaderNav();
     renderServiceCards();
     renderSocialCards();
     renderSoftwareCards();

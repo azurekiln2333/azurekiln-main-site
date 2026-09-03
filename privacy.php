@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html class="light" lang="zh-CN">
 <?php require_once __DIR__ . "/app_helpers.php"; ?>
+<?php require_once __DIR__ . '/content_data.php'; ?>
 
 <head>
     <meta charset="utf-8" />
@@ -29,15 +30,12 @@
                 AzureKilnSite
             </a>
             <div class="hidden md:flex items-center gap-8">
+<?php foreach ($AK_CONTENT['header_nav'] as $akNavItem):
+    $akHref = $akNavItem['type'] === 'home' ? '/' : ($akNavItem['type'] === 'nav' ? '/#nav' : (string)$akNavItem['href']);
+    if ($akHref === '') { continue; } ?>
                 <a class="text-slate-500 dark:text-slate-400 hover:text-[#005ab7] font-['Manrope'] tracking-tight font-bold hover:opacity-80 transition-opacity duration-300"
-                    href="/">首页</a>
-                <a class="text-slate-500 dark:text-slate-400 hover:text-[#005ab7] font-['Manrope'] tracking-tight font-bold hover:opacity-80 transition-opacity duration-300"
-                    href="/blog">博客</a>
-                <a class="text-slate-500 dark:text-slate-400 hover:text-[#005ab7] font-['Manrope'] tracking-tight font-bold hover:opacity-80 transition-opacity duration-300"
-                    href="/forum">论坛</a>
-                <a class="text-slate-500 dark:text-slate-400 hover:text-[#005ab7] font-['Manrope'] tracking-tight font-bold hover:opacity-80 transition-opacity duration-300"
-                    href="/alist">资源共享云</a>
-                <a class="text-slate-500 dark:text-slate-400 hover:text-[#005ab7] font-['Manrope'] tracking-tight font-bold hover:opacity-80 transition-opacity duration-300"
+                    href="<?php echo htmlspecialchars($akHref, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($akNavItem['label'], ENT_QUOTES, 'UTF-8'); ?></a>
+<?php endforeach; ?>                <a class="text-slate-500 dark:text-slate-400 hover:text-[#005ab7] font-['Manrope'] tracking-tight font-bold hover:opacity-80 transition-opacity duration-300"
                     href="/contact.php">联系我们</a>
             </div>
             <div class="flex items-center gap-4">
