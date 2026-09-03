@@ -1,0 +1,196 @@
+  // ============================================================
+//  home/render.js — AzureKilnSite 首页动态渲染
+//  所有区块的数据在此维护，函数负责生成 HTML 并注入容器
+// ============================================================
+
+/* ── 1. 数据层 ─────────────────────────────────────────────── */
+
+const SERVICES = [
+    { icon: 'article',        title: '博客',      desc: '沉淀技术思考，记录开发点滴与生活见闻。',         href: '/blog' },
+    { icon: 'forum',          title: '论坛',      desc: '技术交流，共话未来，连接每一位极客。',           href: '/forum' },
+    { icon: 'cloud_download', title: '资源共享云', desc: '高效便捷的资源云存储，一键同步你的数字世界。',  href: '/cloud' },
+];
+
+const SOCIALS = [
+    { icon: 'video_library', label: 'B站',  href: '/my_bili' },
+    { icon: 'share',         label: '微博',  href: '/my_wb' },
+    { icon: 'auto_awesome',  label: '小红书', href: '/my_rb' },
+    { icon: 'movie',         label: '抖音',  href: '/my_dy' },
+];
+
+const SOFTWARES = [
+    { icon: 'home_app_fill',  title: '栖居记',      theme: 'primary',         href: '/qjj' },
+    { icon: 'studio_builder', title: 'QFLIStudio+', theme: 'inverse-surface',  href: '/qfli' },
+];
+
+const TECH_SUPPORTS = [
+    { icon: 'cloud',   title: '123云盘', subtitle: '123yunpan Computing', href: '/123pan_reg' },
+    { icon: 'storage',   title: '新区云', subtitle: 'Xinqu Computing', href: '/xinquyun' },
+    { icon: 'storage',   title: '阿里云', subtitle: 'Aliyun Computing', href: '/aliyun' },
+    { icon: 'storage',     title: '腾讯云EdgeOne', subtitle: 'Tencent Cloud', href: '/edgeone' },
+    { icon: 'storage',     title: 'Hi168', subtitle: 'Tencent Cloud', href: '/edgeone' },
+];
+
+/* ── 2. 渲染函数层 ──────────────────────────────────────────── */
+
+/** 核心服务卡片 */
+function renderServiceCards() {
+    const container = document.getElementById('services-grid');
+    if (!container) return;
+    container.innerHTML = SERVICES.map(s => `
+        <a class="group p-8 rounded-3xl bg-surface-container-low transition-all duration-300
+                   hover:bg-surface-container-high border border-outline-variant/20
+                   flex flex-col justify-between aspect-square md:aspect-auto"
+           href="${s.href}">
+            <div class="w-12 h-12 rounded-2xl bg-white dark:bg-slate-800 flex items-center
+                        justify-center text-primary shadow-sm group-hover:scale-110 transition-transform mb-4">
+                <span class="material-symbols-outlined text-3xl" data-icon="${s.icon}">${s.icon}</span>
+            </div>
+            <div>
+                <h3 class="font-headline text-2xl font-bold mb-2">${s.title}</h3>
+                <p class="text-secondary text-sm">${s.desc}</p>
+            </div>
+        </a>`).join('');
+}
+
+/** 社交媒体矩阵 */
+function renderSocialCards() {
+    const container = document.getElementById('social-grid');
+    if (!container) return;
+    container.innerHTML = SOCIALS.map(s => `
+        <a class="flex flex-col items-center gap-4 p-8 rounded-3xl bg-surface-container-low
+                   hover:bg-surface-container-high border border-outline-variant/20 transition-all group"
+           href="${s.href}">
+            <div class="w-12 h-12 rounded-2xl bg-white dark:bg-slate-800 flex items-center
+                        justify-center text-secondary group-hover:text-primary transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-3xl" data-icon="${s.icon}">${s.icon}</span>
+            </div>
+            <span class="font-bold">${s.label}</span>
+        </a>`).join('');
+}
+
+/** 我的应用软件 */
+function renderSoftwareCards() {
+    const container = document.getElementById('software-grid');
+    if (!container) return;
+    container.innerHTML = SOFTWARES.map(s => {
+        const isPrimary = s.theme === 'primary';
+        const bgClass   = isPrimary ? 'bg-primary text-on-primary shadow-primary/10' : 'bg-inverse-surface text-inverse-on-surface';
+        return `
+        <a class="group relative overflow-hidden p-10 rounded-[2.5rem] ${bgClass} shadow-lg transition-transform hover:-translate-y-1"
+           href="${s.href}">
+            <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:scale-125 transition-transform">
+                <span class="material-symbols-outlined text-8xl" data-icon="${s.icon}">${s.icon}</span>
+            </div>
+            <div class="relative z-10">
+                <span class="material-symbols-outlined text-4xl mb-6 block" data-icon="${s.icon}">${s.icon}</span>
+                <p class="text-xs uppercase tracking-widest opacity-80 mb-2">My Software</p>
+                <h3 class="font-headline text-4xl font-black">${s.title}</h3>
+            </div>
+        </a>`;
+    }).join('');
+}
+
+/** 技术支持 */
+function renderTechCards() {
+    const container = document.getElementById('tech-grid');
+    if (!container) return;
+    container.innerHTML = TECH_SUPPORTS.map(t => `
+        <a class="flex items-center gap-4 p-5 bg-white dark:bg-slate-900 rounded-2xl shadow-sm hover:shadow-md transition-all" href="${t.href}">
+            <div class="w-10 h-10 flex items-center justify-center bg-primary/5 rounded-xl text-primary">
+                <span class="material-symbols-outlined" data-icon="${t.icon}">${t.icon}</span>
+            </div>
+            <div>
+                <p class="font-bold text-on-surface">${t.title}</p>
+                <p class="text-[10px] text-secondary">${t.subtitle}</p>
+            </div>
+        </a>`).join('');
+}
+
+/* ── RSS 动态内容（数据由服务端 feed-data.php 注入 window.__FEEDS__）── */
+
+function escapeHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, c => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    ));
+}
+
+function formatFeedDate(ts) {
+    if (!ts) return '';
+    const d = new Date(ts * 1000);
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** 渲染 RSS 文章列表；items 为空时显示占位卡片 */
+function renderFeedList(containerId, items, cfg) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    if (!items || !items.length) {
+        container.innerHTML = `
+            <div class="p-8 text-center rounded-2xl border border-dashed border-outline-variant/30">
+                <span class="material-symbols-outlined text-4xl text-secondary block mb-3" data-icon="${cfg.emptyIcon}">${cfg.emptyIcon}</span>
+                <p class="text-secondary text-sm mb-5">${cfg.emptyText}</p>
+                <a class="inline-block px-6 py-2.5 bg-primary text-on-primary rounded-full text-sm font-bold hover:opacity-90 transition-opacity"
+                   href="${cfg.href}">${cfg.hrefLabel}</a>
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = items.map(item => `
+        <a class="group flex gap-4 items-start p-4 rounded-2xl hover:bg-surface-container-high transition-colors"
+           href="${escapeHtml(item.link)}" target="_blank" rel="noopener">
+            <div class="w-9 h-9 shrink-0 rounded-xl bg-primary/5 text-primary flex items-center justify-center mt-0.5">
+                <span class="material-symbols-outlined text-lg" data-icon="${cfg.icon}">${cfg.icon}</span>
+            </div>
+            <div class="min-w-0 flex-1">
+                <div class="flex items-baseline justify-between gap-3">
+                    <h4 class="font-bold text-on-surface group-hover:text-primary transition-colors truncate">${escapeHtml(item.title)}</h4>
+                    <span class="text-xs text-secondary shrink-0">${formatFeedDate(item.time)}</span>
+                </div>
+                ${item.desc ? `<p class="text-xs text-secondary mt-1 line-clamp-2">${escapeHtml(item.desc)}</p>` : ''}
+                ${item.extra ? `<span class="inline-block mt-1.5 px-2 py-0.5 bg-primary/5 text-primary text-[10px] font-bold rounded-full">${escapeHtml(item.extra)}</span>` : ''}
+            </div>
+        </a>`).join('');
+}
+
+function renderBlogFeed() {
+    const feeds = window.__FEEDS__ || {};
+    renderFeedList('blog-feed', feeds.blog, {
+        icon: 'article',
+        emptyIcon: 'rss_feed',
+        emptyText: '暂时没有获取到最新文章，去博客看看吧。',
+        href: '/blog',
+        hrefLabel: '前往博客',
+    });
+}
+
+function renderForumFeed() {
+    const feeds = window.__FEEDS__ || {};
+    renderFeedList('forum-feed', feeds.forum, {
+        icon: 'chat_bubble',
+        emptyIcon: 'forum',
+        emptyText: '论坛动态正在准备中，先去论坛逛逛、发个帖子吧。',
+        href: '/forum',
+        hrefLabel: '前往论坛',
+    });
+}
+
+/* ── 3. 启动 ────────────────────────────────────────────────── */
+
+function bootHomeRender() {
+    renderServiceCards();
+    renderSocialCards();
+    renderSoftwareCards();
+    renderTechCards();
+    renderBlogFeed();
+    renderForumFeed();
+}
+
+// DOMContentLoaded 已触发过时（如脚本被缓存延迟执行）直接渲染
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootHomeRender);
+} else {
+    bootHomeRender();
+}

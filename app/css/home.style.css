@@ -1,0 +1,669 @@
+        /* ===== 主页全局样式 ===== */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        #main-page {
+            position: relative;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ===== 英雄区 Hero ===== */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 24px 60px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0e1a 0%, #0d1b3e 30%, #0a1628 60%, #071020 100%);
+        }
+
+        /* 动态粒子画布 */
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 光晕装饰 */
+        .hero-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-glow-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(30, 100, 255, 0.18) 0%, transparent 70%);
+            top: -150px;
+            left: -150px;
+            animation: glowPulse 8s ease-in-out infinite;
+        }
+
+        .hero-glow-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(110, 50, 255, 0.14) 0%, transparent 70%);
+            bottom: -100px;
+            right: -100px;
+            animation: glowPulse 10s ease-in-out infinite 2s;
+        }
+
+        .hero-glow-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 180, 255, 0.10) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: glowPulse 12s ease-in-out infinite 4s;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+             opacity: 0.6;
+             transform: scale(1);
+            }
+
+            50% {
+             opacity: 1;
+             transform: scale(1.15);
+            }
+        }
+
+        /* Hero 内容 */
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(30, 100, 255, 0.15);
+            border: 1px solid rgba(30, 100, 255, 0.35);
+            border-radius: 100px;
+            padding: 6px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(150, 190, 255, 0.9);
+            margin-bottom: 28px;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 0.8s ease both;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4d8aff;
+            box-shadow: 0 0 8px #4d8aff;
+            animation: blink 2s ease infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            color: #fff;
+            margin: 0 0 24px;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero-title .gradient-text {
+            background: linear-gradient(135deg, #4d8aff 0%, #a78bfa 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            font-weight: 400;
+            color: rgba(180, 200, 255, 0.7);
+            max-width: 580px;
+            margin: 0 auto 44px;
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero-btn-primary {
+            padding: 14px 32px;
+            border-radius: 100px;
+            border: none;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(37, 99, 235, 0.45);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .hero-btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .hero-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.60);
+        }
+
+        .hero-btn-secondary {
+            padding: 14px 32px;
+            border-radius: 100px;
+            border: 1px solid rgba(100, 150, 255, 0.35);
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(200, 220, 255, 0.9);
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .hero-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(100, 150, 255, 0.6);
+            transform: translateY(-3px);
+        }
+
+        /* 滚动指示箭头 */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            color: rgba(150, 180, 255, 0.5);
+            animation: bounce 2s ease infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        /* ===== 卡片区域 Section ===== */
+        .section {
+            padding: 80px 24px;
+            background: #080d1a;
+            position: relative;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(80, 130, 255, 0.3), transparent);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #4d8aff;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: #e8f0ff;
+            margin: 0 0 14px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-desc {
+            font-size: 1rem;
+            color: rgba(160, 185, 255, 0.6);
+            max-width: 480px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ===== Glassmorphism 卡片网格 ===== */
+        .glass-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            position: relative;
+            border-radius: 20px;
+            padding: 28px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            text-decoration: none;
+            display: block;
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(77, 138, 255, 0.08) 0%, rgba(124, 58, 237, 0.06) 100%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(130, 180, 255, 0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(77, 138, 255, 0.3);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(37, 99, 235, 0.12);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .glass-card:hover::after {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            font-size: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-icon-blue {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(59, 130, 246, 0.15));
+        }
+
+        .card-icon-purple {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(167, 139, 250, 0.15));
+        }
+
+        .card-icon-cyan {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(56, 189, 248, 0.15));
+        }
+
+        .card-icon-green {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(52, 211, 153, 0.15));
+        }
+
+        .card-icon-orange {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(251, 191, 36, 0.15));
+        }
+
+        .card-icon-pink {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.25), rgba(244, 114, 182, 0.15));
+        }
+
+        .card-icon-red {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(248, 113, 113, 0.15));
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #e8f0ff;
+            margin: 0 0 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-desc {
+            font-size: 13.5px;
+            color: rgba(160, 185, 255, 0.55);
+            margin: 0;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-arrow {
+            position: absolute;
+            top: 28px;
+            right: 28px;
+            color: rgba(100, 150, 255, 0.35);
+            font-size: 20px;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .glass-card:hover .card-arrow {
+            color: rgba(100, 150, 255, 0.9);
+            transform: translate(3px, -3px);
+        }
+
+        /* 流量套餐 — 特殊高亮卡片 */
+        .plan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .plan-card {
+            position: relative;
+            border-radius: 24px;
+            padding: 36px 28px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .plan-card.featured {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(124, 58, 237, 0.10));
+            border-color: rgba(77, 138, 255, 0.35);
+            box-shadow: 0 0 40px rgba(37, 99, 235, 0.15);
+        }
+
+        .plan-card.featured::before {
+            content: 'HOT';
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 100px;
+            letter-spacing: 1px;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .plan-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: rgba(180, 200, 255, 0.8);
+            margin: 0 0 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+            margin: 0 0 6px;
+        }
+
+        .plan-price span {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: rgba(150, 180, 255, 0.7);
+        }
+
+        .plan-data {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #4d8aff;
+            margin: 14px 0 20px;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .plan-features li {
+            font-size: 13.5px;
+            color: rgba(160, 185, 255, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: #4ade80;
+            font-weight: 700;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 100px;
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(200, 220, 255, 0.9);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .plan-card.featured .plan-btn {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-color: transparent;
+            box-shadow: 0 6px 24px rgba(37, 99, 235, 0.4);
+        }
+
+        .plan-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 28px rgba(37, 99, 235, 0.35);
+        }
+
+        /* ===== Footer ===== */
+        .main-footer {
+            background: #04080f;
+            text-align: center;
+            padding: 32px 24px;
+            color: rgba(120, 150, 200, 0.45);
+            font-size: 13px;
+            border-top: 1px solid rgba(80, 100, 180, 0.12);
+        }
+
+        /* ===== 动画 ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 动画延迟 */
+        .glass-card:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .glass-card:nth-child(2) {
+            animation-delay: 0.10s;
+        }
+
+        .glass-card:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .glass-card:nth-child(4) {
+            animation-delay: 0.20s;
+        }
+
+        .glass-card:nth-child(5) {
+            animation-delay: 0.25s;
+        }
+
+        .glass-card:nth-child(6) {
+            animation-delay: 0.30s;
+        }
+
+        .glass-card:nth-child(7) {
+            animation-delay: 0.35s;
+        }
+
+        .plan-card:nth-child(1) {
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .plan-card:nth-child(2) {
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .plan-card:nth-child(3) {
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            .hero-title {
+                letter-spacing: -1px;
+            }
+
+            .glass-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .plan-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-btn-primary,
+            .hero-btn-secondary {
+                width: 200px;
+                text-align: center;
+            }
+        }
