@@ -212,6 +212,37 @@ function renderHeaderNav() {
 
 /* ── 3. 启动 ────────────────────────────────────────────────── */
 
+/** Hero 问候语与一言（参考 imsyy/home；一言接口失败时回退本地语录） */
+function renderHeroExtras() {
+    const greeting = document.getElementById('hero-greeting');
+    if (greeting) {
+        const now = new Date();
+        const hour = now.getHours();
+        const well = hour < 6 ? '夜深了' : hour < 9 ? '早上好' : hour < 12 ? '上午好'
+            : hour < 14 ? '中午好' : hour < 18 ? '下午好' : hour < 23 ? '晚上好' : '夜深了';
+        const week = '日一二三四五六'.charAt(now.getDay());
+        greeting.textContent = `${well}，今天是 ${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日 星期${week}`;
+    }
+
+    const quote = document.getElementById('hero-quote');
+    if (quote) {
+        const fallback = [
+            { t: '千里之行，始于足下。', f: '老子' },
+            { t: '不积跬步，无以至千里。', f: '荀子' },
+            { t: '纸上得来终觉浅，绝知此事要躬行。', f: '陆游' },
+            { t: '学而不思则罔，思而不学则殆。', f: '孔子' },
+            { t: '路漫漫其修远兮，吾将上下而求索。', f: '屈原' },
+        ];
+        const show = item => { quote.textContent = `「${item.t}」 —— ${item.f}`; };
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4000);
+        fetch('https://v1.hitokoto.cn/?c=i&c=k&c=d', { signal: controller.signal })
+            .then(resp => resp.ok ? resp.json() : Promise.reject(new Error('hitokoto ' + resp.status)))
+            .then(data => { clearTimeout(timer); show({ t: data.hitokoto, f: data.from || '佚名' }); })
+            .catch(() => { clearTimeout(timer); show(fallback[Math.floor(Math.random() * fallback.length)]); });
+    }
+}
+
 /** 友情链接（后台可编辑；无数据时隐藏区块） */
 function renderFriendCards() {
     const section = document.getElementById('friends');
@@ -235,6 +266,7 @@ function renderFriendCards() {
 }
 
 function bootHomeRender() {
+    renderHeroExtras();
     renderHeaderNav();
     renderServiceCards();
     renderSocialCards();

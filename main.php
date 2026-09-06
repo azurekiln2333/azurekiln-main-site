@@ -18,6 +18,13 @@ require_once 'feed_data.php';
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>AzureKilnSite</title>
+    <meta name="description"
+        content="AzureKilnSite（天青窑）个人数字门户：技术博客、社区论坛、资源共享云与自研软件的一站式入口。" />
+    <meta property="og:title" content="AzureKilnSite - 天青窑的数字门户" />
+    <meta property="og:description"
+        content="技术博客、社区论坛、资源共享云与自研软件的一站式入口。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://azurekiln.cn/" />
     <!-- Material Symbols -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet" />
@@ -169,12 +176,14 @@ require_once 'feed_data.php';
                 <div
                     class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-primary/5 to-transparent rounded-full blur-3xl -z-10">
                 </div>
-                <span class="font-label text-xs tracking-[0.2em] text-primary mb-6 block uppercase">Digital Atheneum</span>
+                <span class="font-label text-xs tracking-[0.2em] text-primary block uppercase">Digital Atheneum</span>
+                <span id="hero-greeting" class="font-body text-sm text-secondary mb-6 block"></span>
                 <h1
                     class="font-headline text-4xl md:text-6xl font-extrabold tracking-tighter text-on-surface mb-8 max-w-4xl leading-tight">
                     欢迎访问我的网站</h1>
-                <p class="font-body text-lg text-secondary max-w-2xl leading-relaxed mb-10">在这里发现深度技术博客、参与社区论坛讨论、获取云端共享资源。
+                <p class="font-body text-lg text-secondary max-w-2xl leading-relaxed mb-4">在这里发现深度技术博客、参与社区论坛讨论、获取云端共享资源。
                 </p>
+                <p id="hero-quote" class="font-body text-sm text-secondary italic mb-10"></p>
                 <div class="flex flex-col sm:flex-row gap-4">
                     <button onclick="document.getElementById('home-feeds').scrollIntoView({behavior:'smooth'})"
                         class="px-8 py-4 bg-[#005ab7] text-white rounded-xl font-bold hover:opacity-90 transition-all transform active:scale-95 shadow-lg shadow-primary/20">立即探索内容</button>
@@ -378,6 +387,25 @@ require_once 'feed_data.php';
 
     </main>
 
+    <!-- ── 回到顶部 ────────────────────────────────────────── -->
+    <button id="back-top" aria-label="回到顶部" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        class="hidden fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-primary text-on-primary shadow-lg shadow-primary/20 items-center justify-center hover:opacity-90 transition-all">
+        <span class="material-symbols-outlined" data-icon="arrow_upward">arrow_upward</span>
+    </button>
+    <script>
+        (function () {
+            var btn = document.getElementById('back-top');
+            if (!btn) return;
+            var onScroll = function () {
+                var show = window.scrollY > 400;
+                btn.classList.toggle('hidden', !show);
+                btn.classList.toggle('flex', show);
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        })();
+    </script>
+
     <!-- ── Footer ─────────────────────────────────────────── -->
     <footer class="w-full py-16 border-t border-opacity-10 border-[#515f74] bg-[#f7f9fb] dark:bg-slate-950">
         <div class="max-w-7xl mx-auto px-8 md:px-12 flex flex-col md:flex-row justify-between items-center gap-8">
@@ -386,7 +414,8 @@ require_once 'feed_data.php';
                     class="text-[#515f74] dark:text-slate-400 font-['Inter'] text-[0.75rem] uppercase tracking-widest leading-relaxed">AzureKilnSite
                     - 探索数字未来的无限可能</span>
                 <p class="text-[#515f74] dark:text-slate-500 font-['Inter'] text-[0.75rem] uppercase tracking-widest">©
-                    2024 AzureKilnSite. Built on The Digital Atheneum philosophy.</p>
+                    <?php echo date('Y'); ?> AzureKilnSite. Built on The Digital Atheneum philosophy.
+                    · 已稳定运行 <?php echo ak_running_days(); ?> 天</p>
             </div>
             <div class="flex gap-8 flex-wrap justify-center">
                 <a class="text-[#515f74] dark:text-slate-500 hover:text-[#005ab7] transition-colors duration-200 hover:underline font-['Inter'] text-[0.75rem] uppercase tracking-widest"
