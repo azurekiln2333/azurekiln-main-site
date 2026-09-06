@@ -1,0 +1,24 @@
+/* ============================================================
+   dark-overrides.css — 深色模式下的 M3 surface 令牌暗色映射
+   tailwind.config.js 中 surface-*/text-secondary 等色值为固定浅色，
+   此处按 MD3 暗色 surface 层级给出 .dark 下的替代值。
+   ============================================================ */
+
+.dark .bg-surface-container-lowest { background-color: #0f172a; }
+.dark .bg-surface-container-low { background-color: #0d1526; }
+.dark .bg-surface-container { background-color: #131c2e; }
+.dark .bg-surface-container-high { background-color: #1a2436; }
+.dark .bg-surface-container-highest { background-color: #1e293b; }
+.dark .bg-surface-bright { background-color: #0f172a; }
+
+.dark .text-on-surface { color: #e2e8f0; }
+.dark .text-secondary { color: #9aa8bd; }
+.dark .text-on-secondary-container { color: #c7d2e2; }
+
+.dark .border-outline-variant { border-color: #2c3a52; }
+.dark .border-outline-variant\/20 { border-color: rgba(44, 58, 82, 0.55); }
+.dark .border-outline-variant\/15 { border-color: rgba(44, 58, 82, 0.5); }
+.dark .border-outline-variant\/10 { border-color: rgba(44, 58, 82, 0.45); }
+
+.dark .bg-surface-container-low\/50 { background-color: rgba(13, 21, 38, 0.5); }
+.dark .bg-surface-container-low\/60 { background-color: rgba(13, 21, 38, 0.6); }

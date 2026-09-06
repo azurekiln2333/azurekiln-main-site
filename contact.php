@@ -13,6 +13,18 @@
     <script src="<?php echo ak_asset('app/js/functions.js'); ?>"></script>
     <script src="<?php echo ak_asset('app/js/tailwind/tailwind.js'); ?>"></script>
     <script src="<?php echo ak_asset('app/js/tailwind/tailwind.config.js'); ?>"></script>
+    <link href="<?php echo ak_asset('app/css/dark-overrides.css'); ?>" rel="stylesheet" />
+    <script>
+        // 主题初始化：优先本地偏好，其次跟随系统（置于 head 避免闪白）
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem('ak-theme'); } catch (e) {}
+            var dark = stored ? stored === 'dark'
+                : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.classList.toggle('dark', dark);
+            document.documentElement.classList.toggle('light', !dark);
+        })();
+    </script>
     <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
@@ -39,6 +51,11 @@
                     href="/contact.php">联系我们</a>
             </div>
             <div class="flex items-center gap-4">
+                <button id="theme-toggle" aria-label="切换深色模式"
+                    class="text-[#515f74] dark:text-slate-400 hover:text-[#005ab7] transition-all duration-200">
+                    <span class="material-symbols-outlined text-[22px]" id="theme-toggle-icon"
+                        data-icon="dark_mode">dark_mode</span>
+                </button>
                 <div class="relative" id="auth-widget">
                     <a id="auth-btn" aria-label="账户"
                         class="flex items-center gap-2 text-[#515f74] dark:text-slate-400 hover:text-[#005ab7] transition-all duration-200"
@@ -179,6 +196,7 @@
         };
     </script>
     <script src="<?php echo ak_asset('app/js/main/auth.js'); ?>"></script>
+    <script src="<?php echo ak_asset('app/js/main/theme.js'); ?>"></script>
 </body>
 
 </html>
