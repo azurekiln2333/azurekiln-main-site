@@ -126,12 +126,50 @@ const NAV_RENDERERS = {
 
 /* ── 主渲染入口 ─────────────────────────────────────────────── */
 
-function renderNavPage() {
+function renderNavPage(query) {
     const container = document.getElementById("nav-categories");
     if (!container) return;
-    container.innerHTML = NAV_DATA.map(cat => `
+    const q = (query || "").trim().toLowerCase();
+
+    const categories = NAV_DATA
+        .map(cat => ({
+            ...cat,
+            items: cat.items.filter(it =>
+                !q || `${it.name} ${it.desc || ""}`.toLowerCase().includes(q))
+        }))
+        .filter(cat => cat.items.length > 0);
+
+    if (!categories.length) {
+        container.innerHTML = `
+            <div class="text-center py-20">
+                <span class="material-symbols-outlined text-5xl text-secondary block mb-4">search_off</span>
+                <p class="text-secondary">没有找到与「${query}」相关的书签</p>
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = categories.map(cat => `
         <section>
             ${navSectionHeader(cat.label)}
             ${NAV_RENDERERS[cat.layout](cat.items)}
         </section>`).join("");
+}
+
+/* ── 搜索框实时过滤 ─────────────────────────────────────────── */
+
+function bindNavSearch() {
+    const input = document.getElementById("nav-search");
+    if (!input || input.dataset.navSearchBound) return;
+    input.dataset.navSearchBound = "1";
+    let timer;
+    input.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => renderNavPage(input.value), 120);
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindNavSearch);
+} else {
+    bindNavSearch();
 }

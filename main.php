@@ -328,8 +328,8 @@ require_once 'feed_data.php';
                         <div class="absolute inset-y-0 left-5 flex items-center pointer-events-none">
                             <span class="material-symbols-outlined text-secondary group-focus-within:text-primary transition-colors">search</span>
                         </div>
-                        <input class="w-full bg-surface-container-lowest border-none rounded-full py-5 pl-14 pr-6 text-lg shadow-sm focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-outline/60"
-                            placeholder="Search your bookmarks, tools, and inspiration..." type="text"/>
+                        <input id="nav-search" class="w-full bg-surface-container-lowest border-none rounded-full py-5 pl-14 pr-6 text-lg shadow-sm focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-outline/60"
+                            placeholder="Search your bookmarks, tools, and inspiration..." type="text" autocomplete="off"/>
                     </div>
                 </div>
             </section>
