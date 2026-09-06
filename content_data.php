@@ -45,6 +45,13 @@ function azure_default_content()
             array('icon' => 'storage', 'title' => '腾讯云EdgeOne', 'subtitle' => 'Tencent Cloud', 'href' => '/edgeone'),
             array('icon' => 'storage', 'title' => 'Hi168', 'subtitle' => 'Tencent Cloud', 'href' => '/edgeone'),
         ),
+        'site_notice' => array(
+            array('text' => '欢迎来到 AzureKilnSite！首页已支持后台可视化编辑，博客与论坛持续更新中。', 'href' => ''),
+        ),
+        'friends' => array(
+            array('name' => 'AzureKilnBlog', 'desc' => '站长的技术博客', 'href' => 'https://blog.azurekiln.cn', 'avatar' => ''),
+            array('name' => 'AzureKiln Forum', 'desc' => '官方社区论坛', 'href' => 'https://bbs.azurekiln.cn', 'avatar' => ''),
+        ),
         'about_paragraphs' => array(
             '欢迎来到 AzureKilnSite，这里是站长"天青窑"的个人数字门户。本站以"数字雅典娜（Digital Atheneum）"为建站理念——希望在这片互联网的一隅，建造一座属于个人、也向所有人开放的数字图书馆与思想工坊。它不是一块冷冰冰的路牌，而是我多年学习、折腾与创作的沉淀之所：每一篇文章、每一次讨论、每一份资源，都是这座"窑火"中烧制出的器物。',
             '整座站点由几个主要板块构成。博客（blog.azurekiln.cn）沉淀技术教程、安全排查手册、课程学习笔记与生活随笔，内容涵盖 Linux 运维、网络安全、程序开发以及各类日常折腾的记录；论坛（bbs.azurekiln.cn）是开放的交流社区，你可以在这里注册账号、发起话题、分享经验，与技术同好一起讨论成长；资源共享云提供便捷的在线存储与文件分享服务，帮助你在多设备之间同步与分发资源；此外还有我自主研发的软件作品——「栖居记」与「QFLIStudio+」，它们都从这里出发与你见面，未来也会在这里持续更新。',

@@ -107,6 +107,39 @@ require_once 'feed_data.php';
         <div class="bg-[#f1f3f5] dark:bg-slate-900 h-[1px] w-full"></div>
     </header>
 
+    <?php $akNotice = $AK_CONTENT['site_notice'][0] ?? null; ?>
+    <?php if ($akNotice && !empty($akNotice['text'])): ?>
+    <!-- ── 公告栏（后台可编辑，关闭状态本地记忆）────────── -->
+    <div id="site-notice" class="w-full bg-primary/5 dark:bg-primary/10 border-b border-outline-variant/10">
+        <div class="max-w-7xl mx-auto px-8 py-2.5 flex items-center justify-center gap-3">
+            <span class="material-symbols-outlined text-primary text-base shrink-0"
+                data-icon="campaign">campaign</span>
+            <span class="text-on-surface text-sm font-medium"><?php echo htmlspecialchars($akNotice['text'], ENT_QUOTES, 'UTF-8'); ?></span>
+            <?php if (!empty($akNotice['href'])): ?>
+            <a href="<?php echo htmlspecialchars($akNotice['href'], ENT_QUOTES, 'UTF-8'); ?>"
+                class="text-primary text-sm font-bold hover:underline shrink-0">查看</a>
+            <?php endif; ?>
+            <button onclick="dismissSiteNotice(this)" aria-label="关闭公告"
+                class="text-secondary hover:text-on-surface transition-colors shrink-0">
+                <span class="material-symbols-outlined text-base">close</span>
+            </button>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var bar = document.getElementById('site-notice');
+            if (!bar) return;
+            var text = document.querySelector('#site-notice .font-medium');
+            var key = 'ak-notice-dismissed:' + (text ? text.textContent.trim().slice(0, 64) : '');
+            try { if (localStorage.getItem(key) === '1') { bar.style.display = 'none'; } } catch (e) {}
+            window.dismissSiteNotice = function (btn) {
+                bar.style.display = 'none';
+                try { localStorage.setItem(key, '1'); } catch (e) {}
+            };
+        })();
+    </script>
+    <?php endif; ?>
+
     <!-- ── 通知栏 ──────────────────────────────────────────── -->
     <div class="w-full bg-surface-container-low dark:bg-slate-900/50 border-b border-outline-variant/10 overflow-hidden transition-all duration-300"
         id="notification-bar" style="display: none;">
@@ -228,6 +261,15 @@ require_once 'feed_data.php';
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-6" id="tech-grid"></div>
                 </div>
+            </section>
+
+            <!-- ── 友情链接（后台可编辑）───────────────────── -->
+            <section class="px-8 py-12 max-w-7xl mx-auto" id="friends">
+                <div class="text-center mb-10">
+                    <h2 class="font-headline text-2xl font-bold mb-4 text-on-surface">友情链接</h2>
+                    <div class="w-12 h-1 bg-primary mx-auto rounded-full"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="friends-grid"></div>
             </section>
 
             <!-- ── 关于本站 ──────────────────────────────── -->

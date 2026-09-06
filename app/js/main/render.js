@@ -34,6 +34,9 @@ const TECH_SUPPORTS = AKC.tech_supports || [
     { icon: 'storage',     title: 'Hi168', subtitle: 'Tencent Cloud', href: '/edgeone' },
 ];
 
+// 友情链接（空数组时隐藏整个区块）
+const FRIENDS = AKC.friends || [];
+
 // 顶部导航：type=home/nav 为页内标签（id 固定 tab-home / tab-nav 供 switchPage 使用）
 const HEADER_NAV = AKC.header_nav || [
     { label: '首页', type: 'home', href: '' },
@@ -209,6 +212,28 @@ function renderHeaderNav() {
 
 /* ── 3. 启动 ────────────────────────────────────────────────── */
 
+/** 友情链接（后台可编辑；无数据时隐藏区块） */
+function renderFriendCards() {
+    const section = document.getElementById('friends');
+    const container = document.getElementById('friends-grid');
+    if (!section || !container) return;
+    if (!FRIENDS.length) {
+        section.style.display = 'none';
+        return;
+    }
+    container.innerHTML = FRIENDS.map(f => `
+        <a class="group flex items-center gap-4 p-5 rounded-2xl bg-surface-container-low border border-outline-variant/20 hover:bg-surface-container-high transition-all"
+           href="${escapeHtml(f.href)}" target="_blank" rel="noopener">
+            ${f.avatar
+                ? `<img src="${escapeHtml(f.avatar)}" class="w-11 h-11 rounded-full object-cover shrink-0" referrerpolicy="no-referrer" alt="" />`
+                : `<div class="w-11 h-11 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center shrink-0">${escapeHtml((f.name || '?').charAt(0).toUpperCase())}</div>`}
+            <div class="min-w-0">
+                <p class="font-bold text-on-surface group-hover:text-primary transition-colors truncate">${escapeHtml(f.name)}</p>
+                ${f.desc ? `<p class="text-xs text-secondary truncate mt-0.5">${escapeHtml(f.desc)}</p>` : ''}
+            </div>
+        </a>`).join('');
+}
+
 function bootHomeRender() {
     renderHeaderNav();
     renderServiceCards();
@@ -217,6 +242,7 @@ function bootHomeRender() {
     renderTechCards();
     renderBlogFeed();
     renderForumFeed();
+    renderFriendCards();
 }
 
 // DOMContentLoaded 已触发过时（如脚本被缓存延迟执行）直接渲染
