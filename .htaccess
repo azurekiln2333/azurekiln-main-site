@@ -1,0 +1,11 @@
+RewriteEngine on
+# 如果请求的是一个实际存在的文件，则不进行重写
+RewriteCond %{REQUEST_FILENAME} !-f
+# 如果请求的是一个实际存在的目录，则不进行重写
+RewriteCond %{REQUEST_FILENAME} !-d
+# 将其他所有请求都重写到 index.html
+RewriteRule . main.php [L]
+
+Options -Indexes
+ErrorDocument 404 /error/404.php
+ErrorDocument 403 /error/404.php
