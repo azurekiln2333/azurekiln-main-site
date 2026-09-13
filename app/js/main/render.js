@@ -8,12 +8,6 @@
 
 const AKC = window.__CONTENT__ || {};
 
-const SERVICES = AKC.services || [
-    { icon: 'article',        title: '博客',      desc: '沉淀技术思考，记录开发点滴与生活见闻。',         href: '/blog' },
-    { icon: 'forum',          title: '论坛',      desc: '技术交流，共话未来，连接每一位极客。',           href: '/forum' },
-    { icon: 'cloud_download', title: '资源共享云', desc: '高效便捷的资源云存储，一键同步你的数字世界。',  href: '/cloud' },
-];
-
 const SOCIALS = AKC.socials || [
     { icon: 'video_library', label: 'B站',  href: '/my_bili' },
     { icon: 'share',         label: '微博',  href: '/my_wb' },
@@ -47,26 +41,6 @@ const HEADER_NAV = AKC.header_nav || [
 ];
 
 /* ── 2. 渲染函数层 ──────────────────────────────────────────── */
-
-/** 核心服务卡片 */
-function renderServiceCards() {
-    const container = document.getElementById('services-grid');
-    if (!container) return;
-    container.innerHTML = SERVICES.map(s => `
-        <a class="group p-8 rounded-3xl bg-surface-container-low transition-all duration-300
-                   hover:bg-surface-container-high border border-outline-variant/20
-                   flex flex-col justify-between aspect-square md:aspect-auto"
-           href="${s.href}">
-            <div class="w-12 h-12 rounded-2xl bg-white dark:bg-slate-800 flex items-center
-                        justify-center text-primary shadow-sm group-hover:scale-110 transition-transform mb-4">
-                <span class="material-symbols-outlined text-3xl" data-icon="${s.icon}">${s.icon}</span>
-            </div>
-            <div>
-                <h3 class="font-headline text-2xl font-bold mb-2">${s.title}</h3>
-                <p class="text-secondary text-sm">${s.desc}</p>
-            </div>
-        </a>`).join('');
-}
 
 /** 社交媒体矩阵 */
 function renderSocialCards() {
@@ -268,7 +242,6 @@ function renderFriendCards() {
 function bootHomeRender() {
     renderHeroExtras();
     renderHeaderNav();
-    renderServiceCards();
     renderSocialCards();
     renderSoftwareCards();
     renderTechCards();

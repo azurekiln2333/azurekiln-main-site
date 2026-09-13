@@ -181,8 +181,6 @@ require_once 'feed_data.php';
                 <h1
                     class="font-headline text-4xl md:text-6xl font-extrabold tracking-tighter text-on-surface mb-8 max-w-4xl leading-tight">
                     欢迎访问我的网站</h1>
-                <p class="font-body text-lg text-secondary max-w-2xl leading-relaxed mb-4">在这里发现深度技术博客、参与社区论坛讨论、获取云端共享资源。
-                </p>
                 <p id="hero-quote" class="font-body text-sm text-secondary italic mb-10"></p>
                 <div class="flex flex-col sm:flex-row gap-4">
                     <button onclick="document.getElementById('home-feeds').scrollIntoView({behavior:'smooth'})"
@@ -192,10 +190,6 @@ require_once 'feed_data.php';
                 </div>
             </section>
 
-            <!-- ── 核心服务 ──────────────────────────────── -->
-            <section class="px-8 py-16 max-w-7xl mx-auto">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="services-grid"></div>
-            </section>
 
             <!-- ── 最新动态（RSS 聚合）───────────────────── -->
             <section class="px-8 py-16 max-w-7xl mx-auto" id="home-feeds">
@@ -434,7 +428,6 @@ require_once 'feed_data.php';
         /* ── 可编辑内容（azurekiln-admin 后台，render.js 读取渲染导航与卡片）── */
         window.__CONTENT__ = <?php echo json_encode(array(
             'header_nav'     => $AK_CONTENT['header_nav'],
-            'services'       => $AK_CONTENT['services'],
             'socials'        => $AK_CONTENT['socials'],
             'softwares'      => $AK_CONTENT['softwares'],
             'tech_supports'  => $AK_CONTENT['tech_supports'],
