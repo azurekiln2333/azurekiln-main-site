@@ -17,7 +17,7 @@ require_once 'feed_data.php';
      crossorigin="anonymous"></script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>AzureKilnSite</title>
+    <title>AzureKilnSite · 天青窑 — 窑主的书房</title>
     <meta name="description"
         content="AzureKilnSite（天青窑）个人数字门户：技术博客、社区论坛、资源共享云与自研软件的一站式入口。" />
     <meta property="og:title" content="AzureKilnSite - 天青窑的数字门户" />
@@ -25,110 +25,97 @@ require_once 'feed_data.php';
         content="技术博客、社区论坛、资源共享云与自研软件的一站式入口。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://azurekiln.cn/" />
-    <!-- Material Symbols -->
+    <!-- Material Symbols（动态内容图标由后台数据驱动） -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet" />
-    <!-- Google Fonts -->
+    <!-- 字体：与公司站（窑厂）同一套 —— Noto Serif SC / Instrument Serif / JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
     <script src="<?php echo ak_asset('app/js/functions.js'); ?>"></script>
-    <script src="<?php echo ak_asset('app/js/tailwind/tailwind.js'); ?>"></script>
-    <script src="<?php echo ak_asset('app/js/tailwind/tailwind.config.js'); ?>"></script>
-    <link href="<?php echo ak_asset('app/css/dark-overrides.css'); ?>" rel="stylesheet" />
+    <link href="<?php echo ak_asset('app/css/studio.base.css'); ?>" rel="stylesheet" />
+    <link href="<?php echo ak_asset('app/css/studio.chrome.css'); ?>" rel="stylesheet" />
+    <link href="<?php echo ak_asset('app/css/studio.hero.css'); ?>" rel="stylesheet" />
+    <link href="<?php echo ak_asset('app/css/studio.sections.css'); ?>" rel="stylesheet" />
+    <link href="<?php echo ak_asset('app/css/studio.footer.css'); ?>" rel="stylesheet" />
     <script>
-        // 主题初始化：优先本地偏好，其次跟随系统（置于 head 避免闪白）
+        // 主题初始化：URL 参数 > 本地偏好 > 跟随系统（置于 head 避免闪白）
         (function () {
+            var root = document.documentElement;
+            root.classList.add('js');
+            var urlTheme = null;
+            try { urlTheme = new URLSearchParams(location.search).get('theme'); } catch (e) {}
             var stored = null;
             try { stored = localStorage.getItem('ak-theme'); } catch (e) {}
-            var dark = stored ? stored === 'dark'
+            var dark = urlTheme ? urlTheme === 'dark'
+                : stored ? stored === 'dark'
                 : window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.classList.toggle('dark', dark);
-            document.documentElement.classList.toggle('light', !dark);
+            root.classList.toggle('dark', dark);
+            root.classList.toggle('light', !dark);
         })();
     </script>
-    <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-        }
-
-        .glass-effect {
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-        }
-    </style>
 </head>
 
-<body
-    class="bg-[#f7f9fb] dark:bg-slate-950 text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<body>
 
     <!-- ── TopNavBar ──────────────────────────────────────── -->
-    <header class="w-full sticky top-0 z-50 bg-[#f7f9fb] dark:bg-slate-950 backdrop-blur-xl bg-opacity-80">
-        <nav class="flex justify-between items-center px-8 md:px-12 py-6 max-w-7xl mx-auto">
-            <div class="text-2xl font-black tracking-tighter text-[#005ab7] dark:text-[#0072e5] font-['Manrope']">
-                AzureKilnSite
-            </div>
-            <div class="hidden md:flex items-center gap-8" id="header-nav"><!-- 由 render.js 按 $AK_CONTENT['header_nav'] 渲染 --></div>
-            <div class="flex items-center gap-4">
-                <!-- 账户组件：登录态由 app/js/main/auth.js 经 OAuth2 /api/me 检测 -->
-                <button id="theme-toggle" aria-label="切换深色模式"
-                    class="text-[#515f74] dark:text-slate-400 hover:text-[#005ab7] transition-all duration-200">
-                    <span class="material-symbols-outlined text-[22px]" id="theme-toggle-icon"
+    <header class="nav">
+        <div class="nav-inner">
+            <a class="logo" href="/" aria-label="AzureKilnSite 天青窑">
+                <span class="logo-seal" aria-hidden="true">天青</span>
+                <span class="logo-text">AzureKilnSite<em>窑主的书房</em></span>
+            </a>
+            <!-- 由 app.vue.js 按 $AK_CONTENT['header_nav'] 渲染（Vue 3） -->
+            <nav class="nav-links" id="header-nav"></nav>
+            <div class="nav-right">
+                <button id="theme-toggle" aria-label="切换深色模式" class="icon-btn">
+                    <span class="material-symbols-outlined" id="theme-toggle-icon"
                         data-icon="dark_mode">dark_mode</span>
                 </button>
-                <div class="relative" id="auth-widget">
-                    <a id="auth-btn" aria-label="账户"
-                        class="flex items-center gap-2 text-[#515f74] dark:text-slate-400 hover:text-[#005ab7] transition-all duration-200"
+                <div class="auth-widget" id="auth-widget">
+                    <a id="auth-btn" aria-label="账户" class="auth-btn"
                         href="https://sso.azurekiln.cn/oauth2/authorize">
-                        <span class="material-symbols-outlined text-[26px]" id="auth-btn-icon"
+                        <span class="material-symbols-outlined" id="auth-btn-icon"
                             data-icon="account_circle">account_circle</span>
-                        <span id="auth-user-name" class="hidden md:inline text-sm font-bold max-w-[8rem] truncate"></span>
+                        <span id="auth-user-name" class="auth-name"></span>
                     </a>
                     <!-- 登录后悬停菜单 -->
-                    <div id="auth-menu" class="hidden absolute right-0 top-full pt-3 w-64 z-50">
-                        <div
-                            class="bg-surface-container-lowest dark:bg-slate-900 rounded-xl border border-outline-variant overflow-hidden">
-                            <div class="px-5 py-4 flex items-center gap-3 border-b border-outline-variant/10">
-                                <div id="auth-avatar"
-                                    class="w-10 h-10 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center overflow-hidden shrink-0">
-                                </div>
-                                <div class="min-w-0">
-                                    <p id="auth-menu-name" class="text-sm font-bold text-on-surface truncate">未登录</p>
-                                    <p id="auth-menu-email" class="text-xs text-secondary truncate"></p>
-                                </div>
+                    <div id="auth-menu" class="auth-menu">
+                        <div class="am-head">
+                            <div id="auth-avatar" class="am-avatar"></div>
+                            <div class="min-w-0">
+                                <p id="auth-menu-name" class="am-name">未登录</p>
+                                <p id="auth-menu-email" class="am-email"></p>
                             </div>
-                            <a id="auth-profile-link" href="#"
-                                class="flex items-center gap-3 px-5 py-3 text-sm font-bold text-on-surface hover:bg-surface-container-high transition-colors">
-                                <span class="material-symbols-outlined text-lg text-secondary"
-                                    data-icon="person">person</span>
-                                进入个人中心
-                            </a>
-                            <a id="auth-logout-link" href="#"
-                                class="hidden items-center gap-3 px-5 py-3 text-sm font-bold text-error hover:bg-surface-container-high transition-colors border-t border-outline-variant/10">
-                                <span class="material-symbols-outlined text-lg text-secondary"
-                                    data-icon="logout">logout</span>
-                                退出登录
-                            </a>
                         </div>
+                        <a id="auth-profile-link" href="#" class="am-item">
+                            <span class="material-symbols-outlined" data-icon="person">person</span>
+                            进入个人中心
+                        </a>
+                        <a id="auth-logout-link" href="#"
+                            class="am-item danger hidden">
+                            <span class="material-symbols-outlined" data-icon="logout">logout</span>
+                            退出登录
+                        </a>
                     </div>
                 </div>
             </div>
-        </nav>
-        <div class="bg-[#f1f3f5] dark:bg-slate-900 h-[1px] w-full"></div>
+        </div>
     </header>
 
     <?php $akNotice = $AK_CONTENT['site_notice'][0] ?? null; ?>
     <?php if ($akNotice && !empty($akNotice['text'])): ?>
     <!-- ── 公告栏（后台可编辑，关闭状态本地记忆）────────── -->
-    <div id="site-notice" class="w-full bg-primary/5 dark:bg-primary/10 border-b border-outline-variant/10">
-        <div class="max-w-7xl mx-auto px-8 py-2.5 flex items-center justify-center gap-3">
-            <span class="material-symbols-outlined text-primary text-base shrink-0"
-                data-icon="campaign">campaign</span>
-            <span class="text-on-surface text-sm font-medium"><?php echo htmlspecialchars($akNotice['text'], ENT_QUOTES, 'UTF-8'); ?></span>
+    <div id="site-notice" class="site-notice">
+        <div class="site-notice-inner">
+            <span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+            <span class="sn-text"><?php echo htmlspecialchars($akNotice['text'], ENT_QUOTES, 'UTF-8'); ?></span>
             <?php if (!empty($akNotice['href'])): ?>
             <a href="<?php echo htmlspecialchars($akNotice['href'], ENT_QUOTES, 'UTF-8'); ?>"
-                class="text-primary text-sm font-bold hover:underline shrink-0">查看</a>
+                class="sn-go">查看 →</a>
             <?php endif; ?>
-            <button onclick="dismissSiteNotice(this)" aria-label="关闭公告"
-                class="text-secondary hover:text-on-surface transition-colors shrink-0">
-                <span class="material-symbols-outlined text-base">close</span>
+            <button onclick="dismissSiteNotice(this)" aria-label="关闭公告" class="sn-close">
+                <span class="material-symbols-outlined">close</span>
             </button>
         </div>
     </div>
@@ -136,10 +123,10 @@ require_once 'feed_data.php';
         (function () {
             var bar = document.getElementById('site-notice');
             if (!bar) return;
-            var text = document.querySelector('#site-notice .font-medium');
+            var text = bar.querySelector('.sn-text');
             var key = 'ak-notice-dismissed:' + (text ? text.textContent.trim().slice(0, 64) : '');
             try { if (localStorage.getItem(key) === '1') { bar.style.display = 'none'; } } catch (e) {}
-            window.dismissSiteNotice = function (btn) {
+            window.dismissSiteNotice = function () {
                 bar.style.display = 'none';
                 try { localStorage.setItem(key, '1'); } catch (e) {}
             };
@@ -147,163 +134,159 @@ require_once 'feed_data.php';
     </script>
     <?php endif; ?>
 
-    <!-- ── 通知栏 ──────────────────────────────────────────── -->
-    <div class="w-full bg-surface-container-low dark:bg-slate-900/50 border-b border-outline-variant/10 overflow-hidden transition-all duration-300"
-        id="notification-bar" style="display: none;">
-        <div class="max-w-7xl mx-auto px-8 py-2 flex items-center justify-center">
-            <p class="text-xs text-secondary font-medium tracking-wide flex items-center gap-2">
-                <span class="relative flex h-2 w-2">
-                    <span
-                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-                </span>
-                正在跳转：
-            </p>
-            <p class="text-xs text-secondary font-medium tracking-wide flex items-center gap-2" id="redirect-url">
-                /xxxxxxxx
-            </p>
-        </div>
+    <!-- ── 通知栏（短链跳转时由 router.js 唤起）────────────── -->
+    <div class="notification-bar" id="notification-bar" style="display: none;">
+        <span class="pulse-dot"></span>
+        <p>正在跳转：</p>
+        <p id="redirect-url">/xxxxxxxx</p>
     </div>
 
-    <main class="pt-0">
+    <main>
 
         <!-- ══ 首页 ══════════════════════════════════════════ -->
         <div id="page-home">
 
-            <!-- ── Hero ─────────────────────────────────── -->
-            <section
-                class="relative px-8 py-20 md:py-32 flex flex-col items-center text-center max-w-7xl mx-auto overflow-hidden">
-                <div
-                    class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-primary/5 to-transparent rounded-full blur-3xl -z-10">
-                </div>
-                <span class="font-label text-xs tracking-[0.2em] text-primary block uppercase">Digital Atheneum</span>
-                <span id="hero-greeting" class="font-body text-sm text-secondary mb-6 block"></span>
-                <h1
-                    class="font-headline text-4xl md:text-6xl font-extrabold tracking-tighter text-on-surface mb-8 max-w-4xl leading-tight">
-                    欢迎访问我的网站</h1>
-                <p id="hero-quote" class="font-body text-sm text-secondary italic mb-10"></p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <button onclick="document.getElementById('home-feeds').scrollIntoView({behavior:'smooth'})"
-                        class="px-8 py-4 bg-[#005ab7] text-white rounded-xl font-bold hover:opacity-90 transition-all transform active:scale-95 shadow-lg shadow-primary/20">立即探索内容</button>
-                    <button onclick="document.getElementById('about-site').scrollIntoView({behavior:'smooth'})"
-                        class="px-8 py-4 bg-surface-container-high text-on-secondary-container rounded-xl font-bold hover:bg-surface-container-highest transition-all transform active:scale-95">了解更多</button>
-                </div>
-            </section>
-
-
-            <!-- ── 最新动态（RSS 聚合）───────────────────── -->
-            <section class="px-8 py-16 max-w-7xl mx-auto" id="home-feeds">
-                <div class="text-center mb-10">
-                    <h2 class="font-headline text-2xl font-bold mb-4 text-on-surface">站点最新动态</h2>
-                    <div class="w-12 h-1 bg-primary mx-auto rounded-full"></div>
-                </div>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <!-- 博客最新文章 -->
-                    <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant/20 p-6 md:p-8">
-                        <div class="flex items-center justify-between mb-6">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-2xl bg-primary/5 flex items-center justify-center text-primary">
-                                    <span class="material-symbols-outlined" data-icon="article">article</span>
-                                </div>
-                                <div>
-                                    <h3 class="font-headline text-lg font-bold text-on-surface">最新博客文章</h3>
-                                    <p class="text-xs text-secondary">来自 AzureKilnBlog</p>
-                                </div>
-                            </div>
-                            <a href="/blog" class="text-primary text-sm font-bold flex items-center gap-1 hover:gap-2 transition-all">
-                                查看全部 <span class="material-symbols-outlined text-base" data-icon="arrow_forward">arrow_forward</span>
-                            </a>
+            <!-- ── Hero：月洞窗 ───────────────────────────── -->
+            <section class="hero">
+                <div class="wrap hero-grid">
+                    <div class="hero-copy">
+                        <div class="hero-kicker mono rv">AZURE KILN · 天青窑 · DIGITAL ATHENEUM</div>
+                        <div id="hero-greeting"></div>
+                        <h1>
+                            <span class="rv rv-d1">欢迎来到</span><br>
+                            <span class="rv rv-d2"><span class="em">天青窑</span>。</span>
+                        </h1>
+                        <div id="hero-quote"></div>
+                        <p class="hero-sub rv rv-d3">这里是窑主的书房：写博客、开论坛、搭资源云，也亲手烧几件软件。窑在隔壁，书房常开，欢迎进来坐坐。</p>
+                        <p class="hero-en rv rv-d3">Blog, forum, cloud &amp; software — <b>fired in the azure kiln.</b></p>
+                        <div class="hero-cta rv rv-d4">
+                            <a class="btn primary" href="#home-feeds">看看刚出窑的 <span class="arr">→</span></a>
+                            <a class="btn" href="#about-site">关于这座窑</a>
                         </div>
-                        <div class="space-y-1" id="blog-feed"></div>
                     </div>
-                    <!-- 论坛最新帖子 -->
-                    <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant/20 p-6 md:p-8">
-                        <div class="flex items-center justify-between mb-6">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-2xl bg-primary/5 flex items-center justify-center text-primary">
-                                    <span class="material-symbols-outlined" data-icon="forum">forum</span>
-                                </div>
-                                <div>
-                                    <h3 class="font-headline text-lg font-bold text-on-surface">论坛最新帖子</h3>
-                                    <p class="text-xs text-secondary">来自 AzureKiln Forum</p>
-                                </div>
+
+                    <!-- 月洞窗：窗内实时釉面（studio.glaze.js），窗框十二时辰（studio.js） -->
+                    <div class="hero-art rv rv-d2">
+                        <div class="gate">
+                            <svg class="gate__dial" id="gateDial" viewBox="0 0 600 600" aria-hidden="true"></svg>
+                            <div class="gate__window" title="移动鼠标为釉面加温，点击投一把火">
+                                <canvas id="glaze" aria-hidden="true"></canvas>
                             </div>
-                            <a href="/forum" class="text-primary text-sm font-bold flex items-center gap-1 hover:gap-2 transition-all">
-                                前往论坛 <span class="material-symbols-outlined text-base" data-icon="arrow_forward">arrow_forward</span>
-                            </a>
                         </div>
-                        <div class="space-y-1" id="forum-feed"></div>
+                        <div class="gate-cap mono" aria-hidden="true">
+                            <span>此刻 <b id="gateHour">—</b> · <b id="gateGlaze">天青 · 雨后</b></span>
+                            <span>窑温 <b id="gateTemp">1180</b>°C · <b id="gateState">静置</b></span>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- ── 社交媒体矩阵 ──────────────────────────── -->
-            <section class="px-8 py-12 max-w-7xl mx-auto">
-                <div class="text-center mb-10">
-                    <h2 class="font-headline text-2xl font-bold mb-4 text-on-surface">社交媒体矩阵</h2>
-                    <div class="w-12 h-1 bg-primary mx-auto rounded-full"></div>
+            <!-- ── 跑马灯 ────────────────────────────────── -->
+            <div class="marquee" aria-hidden="true">
+                <div class="mq-track" id="mqTrack">
+                    <span>技术博客<b>✺</b></span><span>社区论坛<b>✺</b></span><span>资源共享云<b>✺</b></span><span>自研软件<b>✺</b></span><span>雨过天青云破处<b>✺</b></span><span><em>Fired in the Azure Kiln</em><b>✺</b></span>
                 </div>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6" id="social-grid"></div>
+            </div>
+
+            <!-- ── 01 刚出窑的（RSS 聚合）─────────────────── -->
+            <section class="sec" id="home-feeds">
+                <div class="wrap">
+                    <div class="sec-head rv">
+                        <h2>刚出<em>窑</em>的</h2>
+                        <div class="mono">01 · 最新动态 FRESH FROM THE KILN</div>
+                    </div>
+                    <div class="feeds-grid">
+                        <div class="feed-card rv rv-d1">
+                            <div class="fc-head">
+                                <div>
+                                    <h3>博客</h3>
+                                    <span class="fc-from mono">BLOG.AZUREKILN.CN</span>
+                                </div>
+                                <a href="/blog" class="fc-more">查看全部 →</a>
+                            </div>
+                            <div id="blog-feed"></div>
+                        </div>
+                        <div class="feed-card rv rv-d2">
+                            <div class="fc-head">
+                                <div>
+                                    <h3>论坛</h3>
+                                    <span class="fc-from mono">BBS.AZUREKILN.CN</span>
+                                </div>
+                                <a href="/forum" class="fc-more">前往论坛 →</a>
+                            </div>
+                            <div id="forum-feed"></div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
-            <!-- ── 我的应用软件 ──────────────────────────── -->
-            <section class="px-8 py-12 max-w-7xl mx-auto">
-                <div class="text-center mb-10">
-                    <h2 class="font-headline text-2xl font-bold mb-4 text-on-surface">我的应用软件</h2>
-                    <div class="w-12 h-1 bg-primary mx-auto rounded-full"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="software-grid"></div>
-            </section>
-
-            <!-- ── 技术支持 ──────────────────────────────── -->
-            <section class="px-8 py-20 bg-surface-container-low/50 border-y border-outline-variant/10">
-                <div class="max-w-7xl mx-auto">
-                    <div class="text-center mb-12">
-                        <h2 class="font-headline text-2xl font-bold mb-4">技术驱动 · 强力支持</h2>
-                        <div class="w-12 h-1 bg-primary mx-auto rounded-full"></div>
+            <!-- ── 02 亲手烧的软件（器物由 studio.vessel.js 按名字生成）── -->
+            <section class="sec" id="software">
+                <div class="wrap">
+                    <div class="sec-head rv">
+                        <h2>亲手<em>烧</em>的软件</h2>
+                        <div class="mono">02 · 自研软件 MY SOFTWARE</div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6" id="tech-grid"></div>
+                    <div class="sw-grid rv rv-d1" id="software-grid"></div>
                 </div>
             </section>
 
-            <!-- ── 友情链接（后台可编辑）───────────────────── -->
-            <section class="px-8 py-12 max-w-7xl mx-auto" id="friends">
-                <div class="text-center mb-10">
-                    <h2 class="font-headline text-2xl font-bold mb-4 text-on-surface">友情链接</h2>
-                    <div class="w-12 h-1 bg-primary mx-auto rounded-full"></div>
+            <!-- ── 03 窑主的印（社交矩阵）─────────────────── -->
+            <section class="sec">
+                <div class="wrap">
+                    <div class="sec-head rv">
+                        <h2>窑主的<em>印</em></h2>
+                        <div class="mono">03 · 社交矩阵 SOCIAL SEALS</div>
+                    </div>
+                    <div class="social-grid rv rv-d1" id="social-grid"></div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="friends-grid"></div>
             </section>
 
-            <!-- ── 关于本站 ──────────────────────────────── -->
-            <section class="px-8 py-20 max-w-7xl mx-auto" id="about-site">
-                <div class="bg-surface-container-low/60 rounded-[2.5rem] border border-outline-variant/10 p-10 md:p-16">
-                    <div class="text-center mb-10">
-                        <span class="font-label text-xs tracking-[0.2em] text-primary uppercase block mb-3">About This Site</span>
-                        <h2 class="font-headline text-3xl font-extrabold mb-4 text-on-surface">关于本站</h2>
-                        <div class="w-12 h-1 bg-primary mx-auto rounded-full"></div>
+            <!-- ── 04 柴薪（技术支持）──────────────────────── -->
+            <section class="sec">
+                <div class="wrap">
+                    <div class="sec-head rv">
+                        <h2>让窑火<em>长明</em>的</h2>
+                        <div class="mono">04 · 技术支持 INFRA SUPPORT</div>
                     </div>
-                    <div class="max-w-3xl mx-auto space-y-5 text-secondary leading-loose text-[15px]">
-                        <?php foreach ($AK_CONTENT['about_paragraphs'] as $akParagraph): ?>
-                        <p><?php echo htmlspecialchars($akParagraph, ENT_QUOTES, 'UTF-8'); ?></p>
-                        <?php endforeach; ?>
+                    <div class="tech-grid rv rv-d1" id="tech-grid"></div>
+                </div>
+            </section>
+
+            <!-- ── 05 隔壁窑口（友情链接，后台可编辑）──────── -->
+            <section class="sec" id="friends">
+                <div class="wrap">
+                    <div class="sec-head rv">
+                        <h2>隔壁<em>窑口</em></h2>
+                        <div class="mono">05 · 友情链接 FRIENDS OF THE KILN</div>
                     </div>
-                    <div class="mt-10 flex flex-wrap justify-center gap-4">
-                        <a href="/blog" class="px-6 py-3 rounded-full bg-primary/5 text-primary font-bold text-sm hover:bg-primary/10 transition-colors flex items-center gap-2">
-                            <span class="material-symbols-outlined text-base" data-icon="article">article</span> 阅读博客
-                        </a>
-                        <a href="/forum" class="px-6 py-3 rounded-full bg-primary/5 text-primary font-bold text-sm hover:bg-primary/10 transition-colors flex items-center gap-2">
-                            <span class="material-symbols-outlined text-base" data-icon="forum">forum</span> 加入论坛
-                        </a>
-                        <a href="/alist" class="px-6 py-3 rounded-full bg-primary/5 text-primary font-bold text-sm hover:bg-primary/10 transition-colors flex items-center gap-2">
-                            <span class="material-symbols-outlined text-base" data-icon="cloud_download">cloud_download</span> 资源云
-                        </a>
+                    <div class="friends-grid rv rv-d1" id="friends-grid"></div>
+                </div>
+            </section>
+
+            <!-- ── 06 关于这座窑 ───────────────────────────── -->
+            <section class="sec" id="about-site">
+                <div class="wrap">
+                    <div class="about-site rv">
+                        <div class="as-head">
+                            <span class="as-kicker mono">06 · ABOUT THIS SITE</span>
+                            <h2>关于这座<em>窑</em></h2>
+                            <div class="as-seal" aria-hidden="true">天青<br>窑主</div>
+                        </div>
+                        <div>
+                            <div class="as-body">
+                                <?php foreach ($AK_CONTENT['about_paragraphs'] as $akParagraph): ?>
+                                <p><?php echo htmlspecialchars($akParagraph, ENT_QUOTES, 'UTF-8'); ?></p>
+                                <?php endforeach; ?>
+                            </div>
+                            <div class="as-actions">
+                                <a href="/blog" class="btn"><span class="material-symbols-outlined">article</span> 阅读博客</a>
+                                <a href="/forum" class="btn"><span class="material-symbols-outlined">forum</span> 加入论坛</a>
+                                <a href="/alist" class="btn"><span class="material-symbols-outlined">cloud_download</span> 资源云</a>
+                            </div>
+                            <p class="as-more"><a href="/about.php">查看完整「关于我们」→</a></p>
+                        </div>
                     </div>
-                    <p class="mt-8 text-center">
-                        <a href="/about.php" class="text-primary text-sm font-bold inline-flex items-center gap-1 hover:gap-2 transition-all">
-                            查看完整「关于我们」 <span class="material-symbols-outlined text-base" data-icon="arrow_forward">arrow_forward</span>
-                        </a>
-                    </p>
                 </div>
             </section>
 
@@ -313,124 +296,93 @@ require_once 'feed_data.php';
         <div id="page-nav" style="display:none;">
 
             <!-- ── 搜索 & 欢迎 ───────────────────────────── -->
-            <section class="mb-20 pt-12 px-6 md:px-12 max-w-7xl mx-auto text-center md:text-left">
-                <div class="max-w-3xl">
-                    <h1 class="font-headline text-5xl md:text-6xl font-extrabold tracking-tighter text-on-surface mb-6 leading-[1.1]">
-                        Welcome to your <br/><span class="text-primary italic">digital library.</span>
-                    </h1>
-                    <div class="relative group max-w-2xl mt-8">
-                        <div class="absolute inset-y-0 left-5 flex items-center pointer-events-none">
-                            <span class="material-symbols-outlined text-secondary group-focus-within:text-primary transition-colors">search</span>
-                        </div>
-                        <input id="nav-search" class="w-full bg-surface-container-lowest border-none rounded-full py-5 pl-14 pr-6 text-lg shadow-sm focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-outline/60"
-                            placeholder="Search your bookmarks, tools, and inspiration..." type="text" autocomplete="off"/>
-                    </div>
+            <section class="pv-hero wrap">
+                <div class="kicker mono rv">BOOKMARK SHELF · 书签架</div>
+                <h1 class="rv rv-d1">欢迎来到你的<span class="em">数字书房</span>。</h1>
+                <div class="pv-en mono rv rv-d2">WELCOME TO YOUR DIGITAL LIBRARY.</div>
+                <div class="search-wrap rv rv-d3">
+                    <span class="material-symbols-outlined">search</span>
+                    <input id="nav-search" placeholder="搜一搜书签、工具和灵感…" type="text" autocomplete="off"/>
                 </div>
             </section>
 
             <!-- ── Daily Favorites Bento ─────────────────── -->
-            <section class="mb-16 px-6 md:px-12 max-w-7xl mx-auto">
-                <div class="flex items-center justify-between mb-8">
-                    <span class="font-label text-xs uppercase tracking-[0.2em] font-bold text-secondary">DAILY ESSENTIALS</span>
-                    <div class="h-[1px] flex-grow mx-6 bg-outline-variant/20"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[400px]">
-                    <!-- GitHub 大卡片 -->
-                    <a class="md:col-span-7 bg-surface-container-low rounded-xl p-8 group relative overflow-hidden flex flex-col justify-end hover:bg-surface-container-highest transition-all duration-500" href="#">
-                        <div class="absolute top-8 right-8 text-primary opacity-20 group-hover:opacity-100 transition-opacity">
-                            <span class="material-symbols-outlined text-6xl">terminal</span>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-3 mb-4">
-                                <div class="w-10 h-10 bg-on-surface rounded-lg flex items-center justify-center">
-                                    <span class="material-symbols-outlined text-white">code</span>
-                                </div>
-                                <h3 class="font-headline text-2xl font-bold">GitHub</h3>
-                            </div>
-                            <p class="text-secondary max-w-md">The core of development. Review pull requests, check notifications, and manage repositories.</p>
-                        </div>
+            <section class="wrap rv rv-d2">
+                <div class="shelf-label mono">DAILY ESSENTIALS</div>
+                <div class="bento">
+                    <a class="card bento-main" href="#">
+                        <div class="bm-icon"><span class="material-symbols-outlined">terminal</span></div>
+                        <div class="bm-tag"><span class="material-symbols-outlined">code</span></div>
+                        <h3>GitHub</h3>
+                        <p>The core of development. Review pull requests, check notifications, and manage repositories.</p>
                     </a>
-                    <!-- 右侧小卡片 -->
-                    <div class="md:col-span-5 grid grid-rows-2 gap-6">
-                        <a class="bg-surface-container-lowest rounded-xl p-6 group flex items-center gap-5 hover:bg-surface-container-high transition-all duration-300" href="#">
-                            <div class="w-16 h-16 bg-[#fb7299]/10 rounded-full flex items-center justify-center text-[#fb7299]">
-                                <span class="material-symbols-outlined text-3xl">movie</span>
-                            </div>
+                    <div class="bento-side">
+                        <a class="card bento-mini" href="#">
+                            <div class="bm-chip"><span class="material-symbols-outlined">movie</span></div>
                             <div>
-                                <h3 class="font-headline text-xl font-bold">Bilibili</h3>
-                                <p class="text-sm text-secondary">Creative content and learning videos.</p>
+                                <h3>Bilibili</h3>
+                                <p>Creative content and learning videos.</p>
                             </div>
                         </a>
-                        <a class="bg-primary/5 rounded-xl p-6 group flex items-center gap-5 hover:bg-primary/10 transition-all duration-300" href="#">
-                            <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white">
-                                <span class="material-symbols-outlined text-3xl">edit_note</span>
-                            </div>
+                        <a class="card bento-mini" href="/blog">
+                            <div class="bm-chip"><span class="material-symbols-outlined">edit_note</span></div>
                             <div>
-                                <h3 class="font-headline text-xl font-bold">Personal Blog</h3>
-                                <p class="text-sm text-secondary">Drafting ideas and publishing insights.</p>
+                                <h3>Personal Blog</h3>
+                                <p>Drafting ideas and publishing insights.</p>
                             </div>
                         </a>
                     </div>
                 </div>
             </section>
 
-            <!-- ── 分类导航（JS 渲染）────────────────────── -->
-            <div id="nav-categories" class="px-6 md:px-12 max-w-7xl mx-auto pb-24 space-y-16"></div>
+            <!-- ── 分类导航（Vue 渲染）────────────────────── -->
+            <div id="nav-categories" class="wrap" style="padding-bottom:40px"></div>
 
         </div><!-- /#page-nav -->
 
     </main>
 
-    <!-- ── 回到顶部 ────────────────────────────────────────── -->
-    <button id="back-top" aria-label="回到顶部" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-        class="hidden fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-primary text-on-primary shadow-lg shadow-primary/20 items-center justify-center hover:opacity-90 transition-all">
-        <span class="material-symbols-outlined" data-icon="arrow_upward">arrow_upward</span>
-    </button>
-    <script>
-        (function () {
-            var btn = document.getElementById('back-top');
-            if (!btn) return;
-            var onScroll = function () {
-                var show = window.scrollY > 400;
-                btn.classList.toggle('hidden', !show);
-                btn.classList.toggle('flex', show);
-            };
-            window.addEventListener('scroll', onScroll, { passive: true });
-            onScroll();
-        })();
-    </script>
-
-    <!-- ── Footer ─────────────────────────────────────────── -->
-    <footer class="w-full py-16 border-t border-opacity-10 border-[#515f74] bg-[#f7f9fb] dark:bg-slate-950">
-        <div class="max-w-7xl mx-auto px-8 md:px-12 flex flex-col md:flex-row justify-between items-center gap-8">
-            <div class="flex flex-col items-center md:items-start gap-2">
-                <span
-                    class="text-[#515f74] dark:text-slate-400 font-['Inter'] text-[0.75rem] uppercase tracking-widest leading-relaxed">AzureKilnSite
-                    - 探索数字未来的无限可能</span>
-                <p class="text-[#515f74] dark:text-slate-500 font-['Inter'] text-[0.75rem] uppercase tracking-widest">©
-                    <?php echo date('Y'); ?> AzureKilnSite. Built on The Digital Atheneum philosophy.
-                    · 已稳定运行 <?php echo ak_running_days(); ?> 天</p>
+    <!-- ── 页脚：博古架（点一下烧一只小瓶，studio.js）──────── -->
+    <footer class="footer">
+        <div class="wrap shelf__head">
+            <h2>常来坐坐。<em>Come by anytime.</em></h2>
+            <div class="mono">点击架子 · 烧一只小瓶 · 本页 0 张图片</div>
+        </div>
+        <div class="shelf__board" id="shelfBoard" role="button" tabindex="0" aria-label="博古架：点击烧一只小瓶">
+            <span class="shelf__count mono" id="shelfCount"></span>
+            <div class="shelf__plank"></div>
+        </div>
+        <div class="wrap footer-credits">
+            <div class="mono">
+                AZUREKILNSITE · 探索数字未来的无限可能<br>
+                © <?php echo date('Y'); ?> AzureKilnSite · DIGITAL ATHENEUM · 已稳定运行 <?php echo ak_running_days(); ?> 天
             </div>
-            <div class="flex gap-8 flex-wrap justify-center">
-                <a class="text-[#515f74] dark:text-slate-500 hover:text-[#005ab7] transition-colors duration-200 hover:underline font-['Inter'] text-[0.75rem] uppercase tracking-widest"
-                    href="/about.php">关于我们</a>
-                <a class="text-[#515f74] dark:text-slate-500 hover:text-[#005ab7] transition-colors duration-200 hover:underline font-['Inter'] text-[0.75rem] uppercase tracking-widest"
-                    href="/contact.php">联系我们</a>
-                <a class="text-[#515f74] dark:text-slate-500 hover:text-[#005ab7] transition-colors duration-200 hover:underline font-['Inter'] text-[0.75rem] uppercase tracking-widest"
-                    href="/privacy.php">隐私政策</a>
-                <a class="text-[#515f74] dark:text-slate-500 hover:text-[#005ab7] transition-colors duration-200 hover:underline font-['Inter'] text-[0.75rem] uppercase tracking-widest"
-                    href="https://blog.azurekiln.cn/rss.php">RSS 订阅</a>
+            <div class="fc-links">
+                <a href="/about.php">关于我们</a>
+                <a href="/contact.php">联系我们</a>
+                <a href="/privacy.php">隐私政策</a>
+                <a href="https://blog.azurekiln.cn/rss.php">RSS 订阅</a>
+            </div>
+            <div class="fc-operator">
+                <span>运营主体：广州算析万界网络科技有限公司</span>
+                <span>窑厂在隔壁，书房在这里。</span>
             </div>
         </div>
     </footer>
 
+    <!-- ── 回到顶部 ────────────────────────────────────────── -->
+    <button id="back-top" aria-label="回到顶部">
+        <span class="material-symbols-outlined">arrow_upward</span>
+    </button>
+
     <script>
-        /* ── 可编辑内容（azurekiln-admin 后台，render.js 读取渲染导航与卡片）── */
+        /* ── 可编辑内容（azurekiln-admin 后台，app.vue.js 读取渲染）── */
         window.__CONTENT__ = <?php echo json_encode(array(
             'header_nav'     => $AK_CONTENT['header_nav'],
             'socials'        => $AK_CONTENT['socials'],
             'softwares'      => $AK_CONTENT['softwares'],
             'tech_supports'  => $AK_CONTENT['tech_supports'],
+            'friends'        => $AK_CONTENT['friends'],
         ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
         /* ── OAuth2 单点登录配置（需与 azurekiln-oauth2 服务中登记的客户端一致）── */
         window.__AK_SSO__ = {
@@ -446,51 +398,15 @@ require_once 'feed_data.php';
             forum: <?php echo json_encode($AK_FORUM_FEED, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>
         };
     </script>
-    <script src="<?php echo ak_asset('app/js/main/render.js'); ?>"></script>
+    <!-- 器物生成器须在 app.vue.js 之前（自研软件卡片用它烧器物） -->
+    <script src="<?php echo ak_asset('app/js/main/studio.vessel.js'); ?>"></script>
+    <script src="<?php echo ak_asset('app/js/main/vue.global.prod.js'); ?>"></script>
+    <script src="<?php echo ak_asset('app/js/main/app.vue.js'); ?>"></script>
     <script src="<?php echo ak_asset('app/js/main/auth.js'); ?>"></script>
     <script src="<?php echo ak_asset('app/js/main/theme.js'); ?>"></script>
-    <script src="<?php echo ak_asset('app/js/main/nav.js'); ?>"></script>
     <script src="<?php echo ak_asset('app/js/main/router.js'); ?>"></script>
-    <script>
-        /* ── 页面切换逻辑 ─────────────────────────────────────── */
-        const PAGES = ['home', 'nav'];
-
-        function switchPage(target) {
-            PAGES.forEach(id => {
-                const page = document.getElementById('page-' + id);
-                const tab  = document.getElementById('tab-' + id);
-                if (!page || !tab) return;
-
-                const isActive = id === target;
-                // 页面显示/隐藏（带淡入效果）
-                if (isActive) {
-                    page.style.display = '';
-                    requestAnimationFrame(() => { page.style.opacity = '1'; });
-                } else {
-                    page.style.opacity = '0';
-                    page.style.display = 'none';
-                }
-                // tab 高亮
-                if (isActive) {
-                    tab.classList.add('text-[#005ab7]', 'dark:text-[#0072e5]', 'border-b-2', 'border-[#005ab7]', 'pb-1');
-                    tab.classList.remove('text-slate-500', 'dark:text-slate-400');
-                } else {
-                    tab.classList.remove('text-[#005ab7]', 'dark:text-[#0072e5]', 'border-b-2', 'border-[#005ab7]', 'pb-1');
-                    tab.classList.add('text-slate-500', 'dark:text-slate-400');
-                }
-            });
-            // 切换到导航页时懒渲染
-            if (target === 'nav') renderNavPage();
-            // 同步 URL hash，方便刷新保持状态
-            history.replaceState(null, '', target === 'home' ? '#' : '#nav');
-        }
-
-        // 启动时根据 hash 决定初始页
-        document.addEventListener('DOMContentLoaded', () => {
-            const init = location.hash === '#nav' ? 'nav' : 'home';
-            switchPage(init);
-        });
-    </script>
+    <script src="<?php echo ak_asset('app/js/main/studio.glaze.js'); ?>"></script>
+    <script src="<?php echo ak_asset('app/js/main/studio.js'); ?>"></script>
 </body>
 
 </html>
