@@ -1,0 +1,102 @@
+/* ============================================================
+   studio.sections.css — 首页各区块
+   刚出窑的（RSS）/ 亲手烧的（自研软件）/ 印章（社交）/ 柴薪（技术支持）/ 隔壁窑口 / 关于
+   ============================================================ */
+
+/* ---------- 刚出窑的：RSS ---------- */
+.feeds-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.feed-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 14px;display:flex;flex-direction:column}
+.fc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.fc-head h3{font-weight:900;font-size:24px;line-height:1.3}
+.fc-from{display:block;margin-top:4px;color:var(--ink-soft)}
+.fc-more{font-size:13.5px;color:var(--ink-soft);white-space:nowrap;transition:color .3s}
+.fc-more:hover{color:var(--accent)}
+.feed-list{counter-reset:fi}
+.feed-item{position:relative;display:grid;grid-template-columns:34px 1fr auto;gap:4px 14px;align-items:baseline;padding:16px 6px;border-bottom:1px solid var(--line);isolation:isolate}
+.feed-item:last-child{border-bottom:0}
+.feed-item::before{content:"";position:absolute;inset:4px -10px;z-index:-1;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--celadon) 22%,transparent),transparent 80%);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+html.dark .feed-item::before{background:linear-gradient(90deg,rgba(226,101,44,.16),transparent 80%)}
+.feed-item:hover::before{transform:scaleX(1)}
+.fi-no{font-family:var(--latin);font-style:italic;font-size:20px;color:var(--ink-soft);line-height:1}
+.fi-body{min-width:0}
+.fi-body h4{font-weight:700;font-size:16.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:transform .4s var(--ease)}
+.feed-item:hover h4{transform:translateX(4px)}
+.fi-desc{margin-top:4px;font-size:13.5px;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fi-extra{display:inline-block;margin-top:6px;font:400 11px/1 var(--mono);letter-spacing:.08em;color:var(--ink-soft)}
+.fi-date{font:400 11.5px/1 var(--mono);letter-spacing:.06em;color:var(--ink-soft);white-space:nowrap}
+.feed-empty{display:grid;justify-items:start;gap:12px;padding:30px 4px 22px;color:var(--ink-soft)}
+.feed-empty .material-symbols-outlined{font-size:30px;color:var(--accent)}
+
+/* ---------- 亲手烧的：自研软件 = 器物 ---------- */
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.sw-card{position:relative;display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:22px 22px 24px;overflow:hidden;isolation:isolate;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.sw-card::before{content:"";position:absolute;inset:auto -30% -45% -30%;height:70%;z-index:-1;background:radial-gradient(closest-side,var(--tone,var(--celadon)),transparent);opacity:.18;transition:opacity .7s var(--ease)}
+.sw-card:hover{transform:translateY(-6px);box-shadow:0 30px 70px -34px rgba(0,0,0,.4)}
+.sw-card:hover::before{opacity:.42}
+.sw-top{display:flex;justify-content:space-between;color:var(--ink-soft)}
+.sw-stage{position:relative;height:250px;margin:16px 0 14px;padding-bottom:12px;perspective:700px}
+.sw-stage svg{width:100%;height:100%;overflow:visible;transition:transform .6s var(--ease)}
+.sw-card:hover .sw-stage svg{transform:translateY(-6px) rotate(-2deg)}
+.sw-stage::after{content:"";position:absolute;bottom:4px;left:50%;width:52%;height:14px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);z-index:-1}
+.sw-glaze{font-family:var(--latin);font-style:italic;font-size:19px;color:var(--tone-ink,var(--celadon-ink))}
+.sw-card h3{font-weight:900;font-size:26px;line-height:1.3;margin-top:2px;word-break:break-word}
+.sw-go{margin-top:14px;font-size:13.5px;color:var(--ink-soft);display:flex;align-items:center;gap:6px;transition:color .3s}
+.sw-card:hover .sw-go{color:var(--accent)}
+.crk{animation:spin 10s linear infinite;animation-play-state:paused}
+.sw-card:hover .crk,.pot:hover .crk{animation-play-state:running}
+@keyframes spin{to{transform:translateX(-200px)}}
+
+/* ---------- 窑主的印：社交 ---------- */
+.social-grid{display:flex;flex-wrap:wrap;gap:16px}
+.social-card{flex:1 1 160px;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);transition:border-color .3s,transform .5s var(--ease)}
+.social-card:hover{border-color:var(--seal);transform:translateY(-3px)}
+.sc-seal{width:54px;height:54px;flex-shrink:0;display:grid;place-items:center;text-align:center;background:var(--seal);color:#fbeee6;border-radius:6px;font-weight:900;font-size:14px;line-height:1.1;letter-spacing:.06em;box-shadow:inset 0 0 0 2px var(--seal),inset 0 0 0 3px rgba(255,255,255,.4);transform:rotate(var(--rot,-4deg));transition:transform .45s cubic-bezier(.5,1.8,.5,1)}
+.social-card:nth-child(even) .sc-seal{--rot:3deg;border-radius:50%;background:transparent;color:var(--seal);box-shadow:inset 0 0 0 2px var(--seal)}
+.social-card:hover .sc-seal{transform:rotate(0) scale(.9)}
+.sc-label{display:block;font-weight:700;font-size:17px}
+.sc-sub{color:var(--ink-soft);display:flex;align-items:center;gap:6px}
+.sc-sub .material-symbols-outlined{font-size:15px}
+
+/* ---------- 柴薪：技术支持 ---------- */
+.tech-grid{display:flex;flex-wrap:wrap;gap:12px}
+.tech-chip{position:relative;display:flex;align-items:center;gap:12px;padding:12px 20px 12px 14px;border-radius:99px;border:1px solid var(--line);overflow:hidden;isolation:isolate;transition:color .4s,border-color .4s}
+.tech-chip::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--ember),var(--ember-2));transform:translateY(101%);transition:transform .5s var(--ease)}
+.tech-chip:hover{color:#fff;border-color:transparent}
+.tech-chip:hover::before{transform:none}
+.tech-chip>.material-symbols-outlined{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);color:var(--ember);transition:background .4s,color .4s}
+.tech-chip:hover>.material-symbols-outlined{background:rgba(255,255,255,.2);color:#fff}
+.tc-title{font-weight:700;font-size:15px;line-height:1.3}
+.tc-sub{font:400 11px/1.4 var(--mono);letter-spacing:.06em;opacity:.65}
+
+/* ---------- 隔壁窑口：友链 ---------- */
+.friends-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.friend-card{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);transition:border-color .3s,transform .5s var(--ease)}
+.friend-card:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+.friend-card img,.fk-avatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;object-fit:cover}
+.fk-avatar{display:grid;place-items:center;background:var(--paper-2);color:var(--accent);font-family:var(--latin);font-size:22px}
+.fk-name{font-weight:700;font-size:15.5px}
+.fk-desc{font-size:13px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fk-go{margin-left:auto;color:var(--ink-soft);transition:transform .4s var(--ease)}
+.friend-card:hover .fk-go{transform:translate(3px,-3px);color:var(--accent)}
+
+/* ---------- 关于这座窑 ---------- */
+.about-site{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);padding:clamp(40px,6vw,72px);border-radius:28px;background:var(--card);border:1px solid var(--line)}
+.as-head h2{font-weight:900;font-size:clamp(34px,4.4vw,58px);line-height:1.15;letter-spacing:-.02em;margin-top:16px}
+.as-head h2 em{font-family:var(--latin);font-style:italic;font-weight:400;color:var(--accent)}
+.as-kicker{color:var(--ink-soft)}
+.as-seal{margin-top:34px;width:76px;height:76px;display:grid;place-items:center;text-align:center;background:var(--seal);color:#fbeee6;border-radius:8px;font-weight:900;font-size:17px;line-height:1.15;letter-spacing:.12em;transform:rotate(-5deg);box-shadow:inset 0 0 0 3px var(--seal),inset 0 0 0 4px rgba(255,255,255,.35)}
+.as-body p{color:var(--ink-soft);line-height:2;font-size:16px}
+.as-body p+p{margin-top:16px}
+.as-body p:first-child{color:var(--ink);font-size:17.5px}
+.as-body p:first-child::first-letter{float:left;font-weight:900;font-size:3.4em;line-height:1;margin:.08em .12em 0 0;color:var(--seal)}
+.as-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.as-actions .material-symbols-outlined{font-size:17px}
+.as-more{margin-top:20px;font-size:14px}
+.as-more a{border-bottom:1px solid var(--line-strong);transition:color .3s,border-color .3s}
+.as-more a:hover{color:var(--accent);border-color:currentColor}
+
+@media (max-width:860px){
+  .feeds-grid{grid-template-columns:1fr}
+  .about-site{grid-template-columns:1fr;padding:30px 22px}
+  .feed-card{padding:22px 18px 10px}
+}

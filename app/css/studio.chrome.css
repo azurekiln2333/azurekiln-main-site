@@ -1,0 +1,72 @@
+/* ============================================================
+   studio.chrome.css — 导航 / 账户菜单 / 公告 / 跳转提示 / 回到顶部
+   DOM id 与 auth.js、theme.js、router.js、app.vue.js 约定一致，勿改
+   ============================================================ */
+.nav{position:sticky;top:0;z-index:80;transition:background .4s var(--ease),border-color .4s,backdrop-filter .4s}
+.nav.scrolled{background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--line)}
+.nav-inner{max-width:1240px;margin:0 auto;padding:16px var(--gutter);display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;letter-spacing:.06em;flex-shrink:0}
+.logo-seal{width:34px;height:34px;display:grid;place-items:center;background:var(--seal);color:#fbeee6;border-radius:5px;font-weight:900;font-size:11px;line-height:1.05;letter-spacing:.08em;writing-mode:vertical-rl;box-shadow:inset 0 0 0 2px var(--seal),inset 0 0 0 3px rgba(255,255,255,.35);transform:rotate(-3deg);transition:transform .5s var(--ease)}
+.logo:hover .logo-seal{transform:rotate(3deg) scale(1.05)}
+.logo-text{display:flex;flex-direction:column;line-height:1.15}
+.logo-text em{font-family:var(--latin);font-style:italic;font-weight:400;font-size:14px;letter-spacing:.01em;color:var(--ink-soft)}
+.nav-links{display:flex;gap:4px;margin:0 auto}
+.nl-link{position:relative;padding:8px 14px;border-radius:99px;font-size:14.5px;letter-spacing:.14em;color:var(--ink-soft);transition:color .3s,background .3s}
+.nl-link:hover{color:var(--ink)}
+.nl-link.on{color:var(--ink);background:var(--paper-2)}
+.nl-link.on::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ember)}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink-soft);border:1px solid var(--line);transition:color .3s,border-color .3s,transform .5s var(--ease)}
+.icon-btn:hover{color:var(--ink);border-color:var(--line-strong);transform:rotate(-20deg)}
+
+/* 账户 */
+.auth-widget{position:relative}
+.auth-btn{height:40px;min-width:40px;padding:0 10px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-soft);border:1px solid var(--line);transition:color .3s,border-color .3s}
+.auth-btn:hover{color:var(--ink);border-color:var(--line-strong)}
+.auth-btn img,.auth-menu .am-avatar img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.auth-name{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;max-width:8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-name:empty{display:none}
+.auth-menu{position:absolute;right:0;top:calc(100% + 10px);width:240px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+/* 仅登录后（退出链接可见）才展开菜单 */
+.auth-widget:hover .auth-menu:has(#auth-logout-link:not(.hidden)){opacity:1;visibility:visible;transform:none}
+.auth-menu.hidden{display:block!important}
+.am-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.am-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;background:var(--paper-2);color:var(--accent);display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.am-avatar img{width:100%;height:100%}
+.am-name{font-weight:700;font-size:14px}
+.am-email{font-size:12px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.am-item{display:flex;align-items:center;gap:10px;padding:11px 16px;font-size:14px;transition:background .25s}
+.am-item:hover{background:var(--paper-2)}
+.am-item.danger{color:var(--seal)}
+
+/* 公告栏 */
+.site-notice{border-bottom:1px solid var(--line);background:var(--paper-2)}
+.site-notice-inner{max-width:1240px;margin:0 auto;padding:9px var(--gutter);display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--ink-soft)}
+.site-notice-inner>.material-symbols-outlined{color:var(--ember);font-size:18px}
+.sn-text{flex:1;min-width:0}
+.sn-go{color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line-strong)}
+.sn-close{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--ink-soft)}
+.sn-close:hover{background:var(--line)}
+.sn-close .material-symbols-outlined{font-size:17px}
+
+/* 短链跳转提示（router.js 将 display 切为 inline） */
+.notification-bar{position:fixed;left:50%;top:84px;z-index:120;transform:translateX(-50%);padding:10px 18px;border-radius:99px;background:var(--ink);color:var(--paper);font:400 12px/1 var(--mono);letter-spacing:.08em;white-space:nowrap}
+.notification-bar p{display:inline}
+.pulse-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ember);margin-right:10px;vertical-align:middle;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3;transform:scale(1.6)}}
+
+/* 回到顶部 */
+#back-top{position:fixed;right:22px;bottom:22px;z-index:70;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);
+  opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s,transform .4s var(--ease),background .3s}
+#back-top.show{opacity:1;transform:none;pointer-events:auto}
+#back-top:hover{background:var(--ember)}
+
+@media (max-width:860px){
+  .nav-inner{gap:12px;flex-wrap:wrap;padding:12px var(--gutter)}
+  .nav-links{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nl-link{white-space:nowrap;padding:6px 12px;font-size:13.5px}
+  .nav-right{margin-left:auto}
+  .logo-text em{display:none}
+}
